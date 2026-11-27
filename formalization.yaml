@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "Tensor stability and flat orthogonal optimization",
-    "description": "Verified submission scope: 36 of 36 principal manuscript claim records, restricted to the declarations selected by each Comparator configuration. Tensor stability and flat orthogonal optimization. All 36 principal paper claim records have Lean proofs; exact paper alignment and mechanical verification snapshots are tracked in paper/ALIGNMENT.json and submission/. Registry acceptance is separate.",
+    "description": "We characterize normalized real and complex Hadamard matrices through the local extremum behavior of every tensor power of entrywise power energies. We construct almost flat real orthogonal matrices in every sufficiently large dimension with a quantitative rate, and give infinite families of strict local minima that do not attain the global minimum of quartic energy. See README.md for the main theorem statements, RESULTS.md for further results, paper/main.pdf for proofs and citations, and TECHNICAL.md for formalization coverage and build details.",
     "authors": [
       "Joshua Mark"
     ],
