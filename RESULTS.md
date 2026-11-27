@@ -4,7 +4,7 @@ The [README](README.md) highlights three leading theorems. The tensor characteri
 
 ## An exact finite activation threshold
 
-For $p>2$, let $A=2J_5/5-I_5$ and $R(p)=\frac35(\frac32)^{p-2}+\frac25$. The first tensor power of $A$ whose $p$-energy Hessian has a negative direction is exactly
+For $`p>2`$, let $`A=2J_5/5-I_5`$ and $`R(p)=\frac35(\frac32)^{p-2}+\frac25`$. The first tensor power of $`A`$ whose $`p`$-energy Hessian has a negative direction is exactly
 
 $$
 k_-(p)=\left\lfloor\frac{\log(p-1)}{\log R(p)}\right\rfloor+1.
