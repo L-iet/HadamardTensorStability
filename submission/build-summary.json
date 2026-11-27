@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "reportedAtUTC": "2026-11-25T16:37:18.497397+00:00",
+  "commands": [
+    "lake build",
+    "lake build Challenge"
+  ],
+  "intentionalChallengePlaceholders": 316,
+  "proofHashRecord": "submission/proof-hashes.json",
+  "comparisonCheckedAtUTC": "2026-11-23T00:47:41.225004+00:00",
+  "scope": "Recorded full proof/Challenge build for the saved canonical source snapshot; this summary does not rerun the build."
+}

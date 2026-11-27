@@ -1,0 +1,279 @@
+{
+  "allAssignedCatalogSourcesCovered": true,
+  "sources": [
+    {
+      "source": "research/full_conjecture/geometry/quartic_traps.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "An infinite family of strict quartic traps",
+          "coveredBy": [
+            "TS-013"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Coordinate rotations can miss a descent direction",
+          "coveredBy": [
+            "TS-014"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round3/geometry/tensor_stability.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "Finite tensor destabilization",
+          "coveredBy": [
+            "TS-006"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Symmetric and skew trace sums",
+          "coveredBy": [
+            "TS-007"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 3,
+          "title": "Strict moment inequality",
+          "coveredBy": [
+            "TS-008"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 4,
+          "title": "Ratio selection without positivity of every denominator",
+          "coveredBy": [
+            "TS-009"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 5,
+          "title": "Characterization by tensor stability",
+          "coveredBy": [
+            "TS-010"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 6,
+          "title": "Strict eventual submultiplicativity",
+          "coveredBy": [
+            "TS-011"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 7,
+          "title": "Rectangular row-orthonormal frames",
+          "coveredBy": [
+            "TS-012"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round4/descent/descent.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "Trace-free activation",
+          "coveredBy": [
+            "TS-017"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "The descent is invisible to one-factor tangents",
+          "coveredBy": [
+            "TS-018"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 3,
+          "title": "Independent factors cannot realize the lifted gain",
+          "coveredBy": [
+            "TS-019"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 4,
+          "title": "An exactly stationary partial-trace extraction",
+          "coveredBy": [
+            "TS-020"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round4/exponents/subquadratic_tensor.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "",
+          "coveredBy": [
+            "TS-001",
+            "TS-033"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json",
+          "exactArchivedStatementPreserved": true
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Zero entries exclude local maxima",
+          "coveredBy": [
+            "TS-002",
+            "TS-034"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json",
+          "exactArchivedStatementPreserved": true
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round4/quantitative.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "Finite-power trace test",
+          "coveredBy": [
+            "TS-004"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Dimension-independent quartic stability bound",
+          "coveredBy": [
+            "TS-005"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round4/sharpen/activation.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "",
+          "coveredBy": [
+            "TS-015"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Two copies do not suffice",
+          "coveredBy": [
+            "TS-016"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round4/tensor_trace.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "Tensor stability",
+          "coveredBy": [
+            "TS-001"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Zeros and the strict moment comparison",
+          "coveredBy": [
+            "TS-002"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 3,
+          "title": "Complex tangent trace",
+          "coveredBy": [
+            "TS-003"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 4,
+          "title": "Finite-power trace test",
+          "coveredBy": [
+            "TS-004"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 5,
+          "title": "Dimension-independent quartic stability bound",
+          "coveredBy": [
+            "TS-005"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "research/full_conjecture/round4/trace_body.tex",
+      "claims": [
+        {
+          "sourceOrdinal": 1,
+          "title": "Tensor stability",
+          "coveredBy": [
+            "TS-001"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 2,
+          "title": "Zeros and the strict moment comparison",
+          "coveredBy": [
+            "TS-002"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        },
+        {
+          "sourceOrdinal": 3,
+          "title": "Complex tangent trace",
+          "coveredBy": [
+            "TS-003"
+          ],
+          "formalization": "pending unless exact supporting claim explicitly marked proved in ALIGNMENT.json"
+        }
+      ]
+    },
+    {
+      "source": "improvement/paper/extensions.tex",
+      "claims": [
+        {
+          "coveredBy": [
+            "TS-023",
+            "TS-024",
+            "TS-025"
+          ],
+          "scope": "Only flatness, conditioning and determinant portions; covering/radix belongs to EntropyDesigns."
+        }
+      ]
+    }
+  ],
+  "crossPaper": "Capacity and positive diagonal balancing from round5/invariant belong to EntropyDesigns."
+}

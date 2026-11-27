@@ -1,0 +1,88 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Tensor stability and flat orthogonal optimization",
+    "description": "Verified submission scope: 36 of 36 principal manuscript claim records, restricted to the declarations selected by each Comparator configuration. Tensor stability and flat orthogonal optimization. All 36 principal paper claim records have Lean proofs; exact paper alignment and mechanical verification snapshots are tracked in paper/ALIGNMENT.json and submission/. Registry acceptance is separate.",
+    "authors": [
+      "Joshua Mark"
+    ],
+    "responsible_maintainers": [
+      "Joshua Mark"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.OC"
+    ],
+    "msc2020": [
+      "05B20",
+      "68V20"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Tensor stability and flat orthogonal optimization research drafts",
+      "authors": [
+        "Joshua Mark"
+      ],
+      "type": "other",
+      "location": "paper/main.tex",
+      "relationship": "formalizes",
+      "note": "Consolidates prior local research notes; novelty unestablished. See provenance inventory."
+    },
+    {
+      "title": "Almost Hadamard matrices: the case of arbitrary exponents",
+      "type": "paper",
+      "location": "https://arxiv.org/abs/1211.2669",
+      "relationship": "background",
+      "note": "Mathematical reference only; no source code imported. Exact substantive dependencies and classical inputs are described in the paper."
+    },
+    {
+      "title": "Asymptotically optimal approximate Hadamard matrices",
+      "type": "paper",
+      "location": "https://arxiv.org/abs/2511.14653",
+      "relationship": "background",
+      "note": "Mathematical reference only; no source code imported. Exact substantive dependencies and classical inputs are described in the paper."
+    },
+    {
+      "title": "On Orthogonal Matrices",
+      "authors": [
+        "R. E. A. C. Paley"
+      ],
+      "type": "paper",
+      "location": "https://doi.org/10.1002/sapm1933121311",
+      "relationship": "background",
+      "note": "Classical mathematical provenance for the Paley-type order20 witness. The project generates its own integer sign table and verifies every Gram entry using decide +kernel. No paper text or external source code imported."
+    },
+    {
+      "title": "Hadamard multibase existence baseline: author-owned Lean formalization",
+      "authors": [
+        "Joshua Mark"
+      ],
+      "type": "other",
+      "location": "submission/baseline-source-provenance.json",
+      "relationship": "background",
+      "note": "Explicit standalone Apache-2.0 source port from the prior project. All116 copied modules are identified by canonical SHA256; no dependency on sibling paths or compiled artifacts."
+    }
+  ],
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "tool_setup": "Codex: proof development, consolidation and checks; no expert review claimed."
+      }
+    ]
+  },
+  "review": {
+    "status": "unchecked",
+    "notes": "Selected declarations have local build, axiom-audit and comparison evidence. This does not claim independent human review, whole-manuscript formalization beyond the declared scope, or Palomar registry acceptance."
+  },
+  "limitations": [
+    "Full Hadamard conjecture not proved.",
+    "Palomar registry acceptance and independent human expert review are not claimed.",
+    "Excluded principal claims: none. See submission/SCOPE.json and the paper formalization-status section. Private unfinished or unsubmitted developments are not included."
+  ],
+  "acknowledgements": "Joshua Mark ORCID: https://orcid.org/0009-0003-5905-2382. Lean/mathlib contributors and cited authors retain their credits. AI work is disclosed in automation.methods."
+}

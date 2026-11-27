@@ -1,0 +1,10 @@
+{
+  "pages": 22,
+  "typesettingChecksPassed": true,
+  "pdfSHA256": "7c61e697a6f3cfec9d09f4309a5d394d50f4d99685486724f5dd5469a3432451",
+  "sourceHashes": {
+    "formalization-status.tex": "358d6b6b38368ce355e09c494b27d90953c1c27ed15b635392ec4dd976e0100b",
+    "main.tex": "e5cf531b775cc3fcec887a22c7f14f81c0bf0d7c7bf4929457d54947c13ad19e"
+  },
+  "scope": "Informal paper; formal coverage is recorded separately in ALIGNMENT.json"
+}

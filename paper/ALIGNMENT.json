@@ -1,0 +1,662 @@
+{
+  "project": "TensorStability",
+  "principalTheoremStatus": "partial",
+  "allMilestonesComplete": false,
+  "claims": [
+    {
+      "id": "TS-001",
+      "kind": "theorem",
+      "title": "Tensor stability",
+      "paperLabel": "claim:TS-001",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.real_unitary_tensor_stable_extremum_iff_flat",
+        "TensorStability.complex_unitary_tensor_stable_extremum_iff_flat",
+        "TensorStability.real_tensor_stable_extremum_iff_flat",
+        "TensorStability.complex_tensor_stable_extremum_iff_flat",
+        "TensorStability.real_superquadratic_finite_negative_direction",
+        "TensorStability.real_subquadratic_finite_positive_direction",
+        "TensorStability.complex_superquadratic_finite_negative_direction",
+        "TensorStability.complex_subquadratic_finite_positive_direction",
+        "TensorStability.frameTensorPower_mem_unitary",
+        "TensorStability.complexFrameTensorPower_mem_unitary",
+        "TensorStability.flat_orthogonal_scaled_hadamard",
+        "TensorStability.complex_flat_orthonormal_scaled_hadamard"
+      ],
+      "reason": "All clauses are proved. For actual orthogonal/unitary matrices and concrete tensor powers, every positive power locally minimizes p-energy for p>2 iff the seed is flat; real maxima for1<p<2 and complex maxima for every0<p<2 (including1) satisfy the same equivalence. Stronger rectangular normalized-row versions are proved. Actual Gram/unitary preservation, genuine local extrema, all curve derivatives, zero-entry exclusion, sharp moment ratios and flat global Jensen extrema are proved. Every nonflat frame has an explicit nonzero skew/anti-Hermitian finite-power second-variation violation in the specified sign; subquadratic witnesses assume no zero entries, and criticality is unnecessary. Both real and complex flat square scalings satisfy mathlib Matrix.IsHadamard. Other paper claims remain unfinished."
+    },
+    {
+      "id": "TS-002",
+      "kind": "lemma",
+      "title": "Zeros and the strict moment comparison",
+      "paperLabel": "claim:TS-002",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.real_subquadratic_local_max_no_zero",
+        "TensorStability.complex_subquadratic_local_max_no_zero",
+        "TensorStability.real_rectangular_subquadratic_moment_comparison",
+        "TensorStability.complex_rectangular_subquadratic_moment_comparison",
+        "TensorStability.real_flat_frame_moment_identity",
+        "TensorStability.complex_flat_frame_moment_identity",
+        "TensorStability.real_moment_ratio_superquadratic",
+        "TensorStability.real_moment_ratio_subquadratic",
+        "TensorStability.complex_moment_ratio_superquadratic",
+        "TensorStability.complex_moment_ratio_subquadratic"
+      ],
+      "reason": "Fully proved for real and complex rectangular normalized-row frames: local maxima have no zero entries at every0<p<2; the strict rectangular reversed comparison holds for nonflat frames with no zero entries at p<2; the superquadratic strict comparison permits zeros. The explicit normalized moment ratios are positive, <=1 for p>2 and >=1 for0<p<2 without zeros, with equality iff every squared entry magnitude is1/n. Actual flat moment identities and both zero-exclusion rotations are proved; no moment equality is assumed as an oracle."
+    },
+    {
+      "id": "TS-003",
+      "kind": "lemma",
+      "title": "Complex tangent trace",
+      "paperLabel": "claim:TS-003",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.complex_curve_norm_second_derivative",
+        "TensorStability.complex_curve_norm_second_derivative_nonzero",
+        "TensorStability.complex_matrix_exp_curve_deriv",
+        "TensorStability.complex_rectangular_exp_entry_profile",
+        "TensorStability.complex_rectangular_exp_entry_deriv",
+        "TensorStability.complex_rectangular_exp_entry_second_deriv",
+        "TensorStability.complex_skew_exp_unitary",
+        "TensorStability.complex_rectangular_exp_row_gram",
+        "TensorStability.complex_matrix_curve_second_derivative",
+        "TensorStability.complex_matrix_curve_second_derivative_nonzero",
+        "TensorStability.complex_rectangular_exponential_curvature",
+        "TensorStability.complex_rectangular_exponential_curvature_nonzero",
+        "TensorStability.complex_skew_basis_norm_trace",
+        "TensorStability.complex_skew_basis_angle_trace",
+        "TensorStability.complex_skew_basis_entry_real_covariance",
+        "TensorStability.complex_skew_basis_entry_covariance",
+        "TensorStability.complex_skew_basis_square_sum",
+        "TensorStability.complex_skew_basis_right_square_sum",
+        "TensorStability.complex_skew_basis_second_entry_trace",
+        "TensorStability.norm_rpow_weight_identity",
+        "TensorStability.complex_scalar_trace_algebra",
+        "TensorStability.complex_skew_basis_entry_energy_trace",
+        "TensorStability.complex_skew_basis_total_energy_trace",
+        "TensorStability.complex_exponential_tangent_trace",
+        "TensorStability.complex_exponential_tangent_trace_nonzero"
+      ],
+      "reason": "Fully proved for any real Frobenius-orthonormal basis of the actual complex anti-Hermitian submodule, a stronger basis-independent formulation of the displayed basis trace. Parseval projection gives the norm and angle coordinate sums; complex entry covariance gives sum of generator squares equal to negative n times identity. Actual rectangular complex exponential curves and all entry energy derivatives are proved. The final trace formula holds at all entries for p>2, and at matrices with no zero entries for every real p other than0 and2, covering the stated positive subquadratic domain. Only normalized rows are required, stronger than row orthonormality."
+    },
+    {
+      "id": "TS-004",
+      "kind": "theorem",
+      "title": "Finite-power trace test",
+      "paperLabel": "claim:TS-004",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.real_exponential_energy_curvature",
+        "TensorStability.real_exponential_tangent_trace",
+        "TensorStability.realExponentialCurve_unitary",
+        "TensorStability.local_min_second_derivative_nonneg",
+        "TensorStability.real_rectangular_exponential_curvature",
+        "TensorStability.rectangular_exp_row_gram",
+        "TensorStability.frameTensorPower_row_orthonormal",
+        "TensorStability.frameTensorPower_energy",
+        "TensorStability.rectangular_exp_local_min",
+        "TensorStability.rectangular_local_min_curvature_nonneg",
+        "TensorStability.rectangular_ordered_skew_coordinate_trace",
+        "TensorStability.rectangular_weighted_skew_trace",
+        "TensorStability.rectangular_moment_trace",
+        "TensorStability.rectangular_ordered_rotation_energy",
+        "TensorStability.rectangular_ordered_rotation_curvature",
+        "TensorStability.rectangular_trace_negative_rotation",
+        "TensorStability.rectangular_local_min_trace_test",
+        "TensorStability.tensor_local_min_trace_polynomial",
+        "TensorStability.normalized_trace_inequality",
+        "TensorStability.framePowerSum_pos",
+        "TensorStability.rectangular_strict_moment_comparison",
+        "TensorStability.logarithmic_power_cutoff",
+        "TensorStability.tensor_local_min_trace_test",
+        "TensorStability.nonflat_tensor_negative_two_column_rotation"
+      ],
+      "reason": "Fully proved for arbitrary nonempty finite rectangular real frames with normalized rows, a stronger domain than row-orthonormal frames: actual skew exponential curves preserve the row Gram matrix; local minima satisfy the summed curvature inequality; concrete tensor powers have exact multiplicative energies and column counts; the normalized finite-power trace test follows. Strict rectangular moment comparison and the exact logarithmic cutoff yield a negative second derivative along a specific two-column rotation for every nonflat frame beyond that cutoff. No criticality hypothesis or differential identity is assumed."
+    },
+    {
+      "id": "TS-005",
+      "kind": "corollary",
+      "title": "Dimension-independent quartic stability bound",
+      "paperLabel": "claim:TS-005",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.quartic_local_min_distance_rate",
+        "TensorStability.normalized_quartic_variance_identity",
+        "TensorStability.roundedFrameDistance_isLeast",
+        "TensorStability.quartic_model_envelope_bound"
+      ],
+      "reason": "Full rectangular normalized-row statement proved: actual tensor local minimum gives the sharp quartic root bound and strict envelope; exact entry-square variance identity; matching signs attain the least squared distance among all sign arrays; normalized distance is at most energy excess and strictly below 2/k, uniformly in dimensions. Other principal claims remain pending."
+    },
+    {
+      "id": "TS-006",
+      "kind": "theorem",
+      "title": "Finite tensor destabilization",
+      "paperLabel": "claim:TS-006",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.elementary_factored_ceiling_direction",
+        "TensorStability.factored_ratio_range",
+        "TensorStability.factored_tensor_orthogonal",
+        "TensorStability.stationary_implies_symmetric_moment",
+        "TensorStability.factored_tensor_stationary"
+      ],
+      "reason": "Full square theorem: b lies strictly between0 and1; choosing m=1+Nat.ceil(log(p-1)/log(1/b)) produces elementary skew Y and symmetric Z with a nonzero skew direction Y kronecker Z^tensor m and genuinely negative exponential-curve second derivative at U kronecker U^tensor m. This is the concrete total power k=m+1=2+ceil. Orthogonality of the tensor frame and preservation of actual directional stationarity are proved. Actual stationarity implies moment symmetry; symmetry propagates through the exact moment matrix tensor identity and implies all skew directional derivatives vanish. Stronger normalized-row negative direction requires no criticality. Original proofs, no new dependencies."
+    },
+    {
+      "id": "TS-007",
+      "kind": "lemma",
+      "title": "Symmetric and skew trace sums",
+      "paperLabel": "claim:TS-007",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.orthonormal_tangent_trace_sums"
+      ],
+      "reason": "All four identities are proved for arbitrary Frobenius-orthonormal bases of the actual symmetric and skew-symmetric real matrix subspaces. Orthogonal parity projections and Parseval give the coordinate covariance and contraction sums. The exact power weight, moment matrix U^T W, and trace q are defined and verified; no trace identity is assumed. The theorem needs only normalized rows and p>0, strengthening the paper's orthogonal-matrix setting. Differential curve identities remain separate claims."
+    },
+    {
+      "id": "TS-008",
+      "kind": "lemma",
+      "title": "Strict moment inequality",
+      "paperLabel": "claim:TS-008",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.matrix_strict_moment_comparison"
+      ],
+      "reason": "Kernel-checked for all real p>2, with zero entries included; the formal theorem assumes only row normalization, a weaker hypothesis than orthogonality."
+    },
+    {
+      "id": "TS-009",
+      "kind": "lemma",
+      "title": "Ratio selection without positivity of every denominator",
+      "paperLabel": "claim:TS-009",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.signed_ratio_witness"
+      ],
+      "reason": "Kernel-checked exact aggregate-ratio statement, allowing signed individual denominators."
+    },
+    {
+      "id": "TS-010",
+      "kind": "corollary",
+      "title": "Characterization by tensor stability",
+      "paperLabel": "claim:TS-010",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.tensor_nonnegative_curvature_is_flat",
+        "TensorStability.flat_frame_rotation_critical_psd",
+        "TensorStability.real_tensor_critical_psd_iff_flat",
+        "TensorStability.real_tensor_local_min_iff_critical_psd",
+        "TensorStability.flat_orthogonal_scaled_hadamard",
+        "TensorStability.real_tensor_stable_minimum_iff_flat"
+      ],
+      "reason": "All three conditions are proved equivalent for real p>2: every positive concrete tensor power is a genuine local minimum on its fixed-row-Gram set; every power has zero first and nonnegative second derivatives along every actual skew exponential tangent; the original frame is flat. The theorem holds for nonempty rectangular normalized frames, including square orthogonal matrices. The scaled square orthogonal matrix is separately proved to satisfy mathlib Matrix.IsHadamard. No Hessian positivity or derivative profile is assumed as an axiom."
+    },
+    {
+      "id": "TS-011",
+      "kind": "corollary",
+      "title": "Strict eventual submultiplicativity",
+      "paperLabel": "claim:TS-011",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.isCompact_orthogonal_frames",
+        "TensorStability.exists_orthogonal_energy_minimizer",
+        "TensorStability.optimal_energy_strict_if_no_hadamard",
+        "TensorStability.optimal_energy_all_powers_equality_iff_hadamard"
+      ],
+      "reason": "Full statement with actual minimum energy defined as the infimum of entrywise p energy over real row-orthogonal square matrices, indexed by any finite nonempty type. Compactness and continuity prove attainment. Every nonflat orthogonal matrix has a genuinely strictly lower-energy orthogonal competitor at some positive concrete tensor power. If no Hadamard exists the attained minimizer is nonflat, giving strict submultiplicativity. Conversely any real mathlib Hadamard normalizes to a flat orthogonal matrix and all its powers attain global Jensen minima, proving equality at every power. Equality for all positive powers iff Hadamard existence is proved, for all real p>2. Function-index tensor powers have exactly the required cardinality."
+    },
+    {
+      "id": "TS-012",
+      "kind": "corollary",
+      "title": "Rectangular row-orthonormal frames",
+      "paperLabel": "claim:TS-012",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.rectangular_ceiling_direction_nonzero_tangent",
+        "TensorStability.rectangular_factored_ratio_range",
+        "TensorStability.rectangular_factored_tensor_orthogonal",
+        "TensorStability.rectangular_factored_tensor_stationary",
+        "TensorStability.flat_frame_scales_to_partial_hadamard",
+        "TensorStability.real_tensor_stable_minimum_iff_flat",
+        "TensorStability.real_tensor_critical_psd_iff_flat"
+      ],
+      "reason": "Full rectangular extension: actual elementary factored finite-power negative second derivative with the stated logarithmic ceiling, nonzero skew generator and nonzero actual tangent. Exact energy/moment/contraction tensor identities, elementary symmetric/skew traces and signed ratio selection are proved for arbitrary nonempty rectangular normalized rows; criticality is unnecessary for instability. The orthonormal frame Gram and actual skew-direction stationarity persist under concrete tensor powers. Full rectangular all-power minimum/critical-PSD/flatness equivalences are already proved and independently specified. Flat orthonormal frames scale to actual sign arrays with row Gram n times identity, giving the partial Hadamard link. The rectangular tensor shape and all cutoff ratios use the column dimension."
+    },
+    {
+      "id": "TS-013",
+      "kind": "proposition",
+      "title": "An infinite family of strict quartic traps",
+      "paperLabel": "claim:TS-013",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.reflection_tensor_strict_local_minimum",
+        "TensorStability.reflection_tensor_quartic_energy",
+        "TensorStability.reflection_tensor_quartic_hessian_bound",
+        "TensorStability.normalized_hadamard_is_flat_orthogonal",
+        "TensorStability.exists_nonglobal_reflection_trap"
+      ],
+      "reason": "All clauses proved for every flat orthogonal factor, including the exact normalized factor from any real mathlib Hadamard: actual strict neighborhood minimality on the orthogonal group, exact energy29/25, and actual exponential-curve Hessian bound4/(5k) times the Frobenius squared norm (the sum of entry squares). The local minimum follows from an explicit polynomial perturbation inequality and moment contraction bound. Every a has an explicit Hadamard factor of order4*2^a and an orthogonal competitor at order20*2^a with energy1<29/25; the family is therefore nonglobal. An original explicit order20 integer matrix is checked by decide +kernel, lifted to a real mathlib Hadamard, and combined with proved Sylvester powers; no native evaluator or external proof code is used."
+    },
+    {
+      "id": "TS-014",
+      "kind": "proposition",
+      "title": "Coordinate rotations can miss a descent direction",
+      "paperLabel": "claim:TS-014",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.exists_order28_coordinate_saddle"
+      ],
+      "reason": "Complete actual order28 counterexample exists. A proved normalized real Hadamard factor of order4 gives U=reflection7 kronecker B with row Gram identity and zero actual derivative in every skew direction. Every distinct elementary coordinate rotation has strictly positive actual second derivative, exactly412/343 within the same order7 block and34/343 between blocks. The explicit joint direction triangle7 kronecker I4 is nonzero and skew, has a nonzero actual tangent, and has actual second derivative exactly-24/7. All column moments, exact order7 moment matrix, elementary curvature identities and tensor factorizations are proved from original code."
+    },
+    {
+      "id": "TS-015",
+      "kind": "theorem",
+      "title": "Exact reflection activation threshold",
+      "paperLabel": "claim:TS-015",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.reflection5_exact_threshold"
+      ],
+      "reason": "Full arbitrary-real-p>2, every positive tensor power result. Exact minimum is IsLeast of actual exponential-curve Hessian Rayleigh quotients over nonzero skew matrices with the squared Frobenius metric, attained by an explicitly reindexed triangle/cycle direction. Full tensor norm bounds give the all-direction lower bound. Genuine strict neighborhood minima follow from scalar C2 Taylor estimates and the exact orthogonal linear identity. Equality has an everywhere nonnegative Hessian and a nonzero zero-curvature direction. Negative directions exist iff R(p)^k>p-1, equivalently iff floor(log(p-1)/logR(p))+1<=k. All coefficient, reindex, derivative, norm and floor/log algebra is proved."
+    },
+    {
+      "id": "TS-016",
+      "kind": "corollary",
+      "title": "Two copies do not suffice",
+      "paperLabel": "claim:TS-016",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.reflection_activation_examples"
+      ],
+      "reason": "Both complete activation examples proved for actual real orthogonal tensor powers. For p3 every positive power through2 is a genuine strict neighborhood minimum and power3 has a nonzero skew direction with strictly negative actual second derivative. For p201/100 every positive power through4 is a genuine strict minimum and power5 has such a negative direction. The hundredth-root bracket uses two original natural-number power inequalities proved by decide +kernel, lifted exactly to real rpow comparisons; all remaining rational inequalities are exact. Classification follows from the proved real-p reflection theorem, not numerical sampling or assumed PSD."
+    },
+    {
+      "id": "TS-017",
+      "kind": "proposition",
+      "title": "Trace-free activation",
+      "paperLabel": "claim:TS-017",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.tracefree_activation"
+      ],
+      "reason": "Full trace-free activation, exact projected-generator trace sums, both witness ratio bounds, 0<b0<b<1, actual negative curvature and nonzero skew generators under the ratio condition, and explicit ceiling cutoff. Proved already for unit-row matrices. The concrete product index set has one skew factor and k symmetric factors; total power is k+1, so the cutoff is exactly2+ceil as in the paper."
+    },
+    {
+      "id": "TS-018",
+      "kind": "proposition",
+      "title": "The descent is invisible to one-factor tangents",
+      "paperLabel": "claim:TS-018",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.interaction_only_descent"
+      ],
+      "reason": "Full interaction-only tangent statement on the concrete one-plus-k product index set. Exact bipartite partial traces vanish; retaining any further factor after any reindexing of the remaining factors also vanishes. The relative product generator is A tensor I plus I tensor sum of all remaining one-factor insertions. Its Frobenius trace pairing with the activating generator is zero, as is the actual tangent pairing after orthogonal left multiplication. The actual independent matrix-exponential factor curve is differentiated entrywise to exactly the asserted relative generator; the finite product derivative and matrix insertion algebra are proved, not assumed. The orthogonality and derivative statements hold for arbitrary A and B, hence in particular for skew factor tangents."
+    },
+    {
+      "id": "TS-019",
+      "kind": "proposition",
+      "title": "Independent factors cannot realize the lifted gain",
+      "paperLabel": "claim:TS-019",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.independent_tensor_full_image_local_minimum",
+        "TensorStability.independent_tensor_energy_second_derivative",
+        "TensorStability.full_product_projection_loses_quadratic_gain"
+      ],
+      "reason": "Full product-image scope, not an assumed chart certificate: tensoring inherits a seed local minimum for every finite factor family, and the actual independent exponential curves have the exact stationary Hessian sum. The product Cayley chart has injective derivative and constructed smooth nearest coordinates. Compact orthogonal groups and the continuous tensor group homomorphism, open onto its image, prove that every coordinate neighborhood covers a neighborhood in the full set of independent orthogonal tensor products. An explicit inverse-Cayley factor lift supplies the local recovery. The actual trace-free interaction is normal, and its actual exponential energy has the negative quadratic Taylor expansion. The same constructed C2 projection has nonnegative O(t^4) energy change and, for all nearby ambient inputs, is the unique nearest point among all full product-image points. No projection, embedding, normality, image coverage or Taylor certificate is assumed. The prior trace-free activation theorem supplies the negative direction for the nonflat case. Mechanical verification is recorded separately."
+    },
+    {
+      "id": "TS-020",
+      "kind": "proposition",
+      "title": "An exactly stationary partial-trace extraction",
+      "paperLabel": "claim:TS-020",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.tensor_oneFactor_polar_stationary",
+        "TensorStability.orthogonalPolarFactor_decomposition",
+        "TensorStability.cycle5_partialTrace_polar_stationary",
+        "TensorStability.reflection5_cycle_curvature",
+        "TensorStability.reflection5_cycle_strict_decrease",
+        "TensorStability.reflection5_seed_strict_local_minimum"
+      ],
+      "reason": "All-factor normalized positive definiteness and exact canonical polar extraction; actual paired eigenvalues; full reflection worked example including strict seed minimum, exact negative curvature and strict local decrease. Independent Challenge targets; final verification is recorded separately."
+    },
+    {
+      "id": "TS-021",
+      "kind": "proposition",
+      "title": "How accurate an approximation would suffice",
+      "paperLabel": "claim:TS-021",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.euclideanOperatorCondition_of_equiv",
+        "TensorStability.real_sign_condition_threshold",
+        "TensorStability.realSpectralCondition_of_det_zero"
+      ],
+      "reason": "Full even-order non-Hadamard real sign-matrix threshold sqrt((n+2)/(n-2)) for the actual Euclidean operator norm times inverse-operator norm, extended to ENNReal infinity when no inverse exists. Exact integer parity proves nonzero row inner products have absolute value at least2; non-Hadamardness supplies an off-diagonal Gram witness. Two explicit Euclidean coordinate vectors have squared norm2 and transformed energies2(n plus/minus |g|), proving the spectral condition bound without an assumed interlacing theorem. The actual matrix is handled through its column Gram (rows of its transpose), so no substitution of a different matrix norm occurs. Independent compared theorems identify the extended condition with norm times inverse norm for every continuous linear equivalence and prove determinant-zero matrices have infinite condition."
+    },
+    {
+      "id": "TS-022",
+      "kind": "lemma",
+      "title": "Subpolynomial envelope",
+      "paperLabel": "claim:TS-022",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.subpolynomial_gap_envelope"
+      ],
+      "reason": "Full eventual strict upper bound exp(D log n/loglog n)<n^epsilon for every fixed positive real D and epsilon. Proved directly from the divergence of iterated logarithms along natural numbers, positivity of the eventual denominators, and exact real exponential/power comparison. No assumed asymptotic envelope theorem or external proof source."
+    },
+    {
+      "id": "TS-023",
+      "kind": "theorem",
+      "title": "Quantitative flatness",
+      "paperLabel": "claim:TS-023",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.quantitative_flat_orthogonal_bound",
+        "TensorStability.quantitative_flat_relative_error_isBigO"
+      ],
+      "reason": "Full unconditional quantitative flatness and explicit uniform relative correction with coefficient2, plus an actual IsBigOWith2 certificate for that correction. The earlier author-owned Apache-2.0 baseline proof closure is included openly in HadamardMultibase/, licensed and identified by exact source hashes in submission/baseline-source-provenance.json. No sibling source dependency, assumed sparse-representation theorem, or Diophantine hypothesis remains. The theorem includes an actual orthogonal matrix for every sufficiently large natural order, positive denominator sqrt n minus exp(D Phi n), the precise reciprocal entry bound and the stronger relative entry bound. All scalar estimates and the eventual half-sqrt gap bound are proved here.",
+      "externalFormalization": {
+        "file": "improvement/lean/QuantitativeFlatness.lean",
+        "declaration": "HadamardImprovement.quantitative_flat_orthogonal_bound",
+        "status": "Prior Apache-2.0 source reference; standalone source port and full theorem now included here."
+      }
+    },
+    {
+      "id": "TS-024",
+      "kind": "theorem",
+      "title": "A quantitative endpoint correction",
+      "paperLabel": "claim:TS-024",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.quantitative_conditioning_endpoint",
+        "TensorStability.quantitative_optimal_conditioning_endpoint",
+        "TensorStability.conditioning_endpoint_scale_eq_rpow",
+        "TensorStability.conditioning_endpoint_exponent_isBigO",
+        "HadamardMultibase.optimalConditionNumber_attained"
+      ],
+      "reason": "Full unconditional quantitative endpoint in both actual sign-matrix existence and exact kappa(n)=optimalConditionNumber notation. Condition numbers use actual mathlib singular values; the finite nonempty sign-matrix infimum is proved attained. The explicit moment concentration bound, general-gap variance estimate, reciprocal scale bound, and logarithmic coefficient absorption give the rate n^(-1/4) exp(E Phi(n)). The small-error condition is proved eventually, not assumed. Exact equality to n^(-1/4+E/loglog n) and an IsBigOWith certificate for the exponent correction are included. The Apache-2.0 standalone baseline supplies the proved gap and finite rounding inputs; all new arithmetic/asymptotic steps are proved here."
+    },
+    {
+      "id": "TS-025",
+      "kind": "theorem",
+      "title": "Quantitative determinant deficit",
+      "paperLabel": "claim:TS-025",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.normalizedMaximalDeterminant_attained",
+        "TensorStability.quantitative_determinant_deficit",
+        "TensorStability.quantitative_log_determinant_deficit",
+        "TensorStability.subpolynomial_log_determinant_deficit"
+      ],
+      "reason": "Full unconditional determinant deficit for the actual attained normalized supremum over all real sign matrices, with R<=1, positivity, logarithmic bound, and the subpolynomial logarithmic-deficit corollary. A new elementary Laplace-expansion proof selects an order-r-1 sign minor losing at most r in absolute determinant; iteration loses at most m^k. The exact Hadamard determinant identity at m=n+k then gives R(n)>=m^(-k/2). Hadamard determinant inequality is proved using mathlib oriented volume bounds. The included proved gap theorem supplies k<=g_D(n), while the proved logarithmic-absorption estimate gives (k/2)log m<=g_(D+1)(n). No probabilistic determinant theorem or unproved Cauchy-Binet input is assumed. The normalized maximum is explicitly defined and independently proved attained."
+    },
+    {
+      "id": "TS-026",
+      "kind": "proposition",
+      "title": "Signed trace selection",
+      "paperLabel": "claim:TS-026",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.signed_trace_witness",
+        "TensorStability.signed_ratio_witness"
+      ],
+      "reason": "Exact statement compiled by Lean."
+    },
+    {
+      "id": "TS-027",
+      "kind": "proposition",
+      "title": "Algebraic trace rigidity",
+      "paperLabel": "claim:TS-027",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.real_trace_forces_ratio_one",
+        "TensorStability.complex_trace_forces_ratio_one",
+        "TensorStability.expanding_trace_forces_ratio_one",
+        "TensorStability.real_subquadratic_trace_forces_ratio_one",
+        "TensorStability.complex_subquadratic_trace_forces_ratio_one"
+      ],
+      "reason": "Exact scalar assertions compiled by Lean; differential trace premise is not assumed proved."
+    },
+    {
+      "id": "TS-028",
+      "kind": "proposition",
+      "title": "Entrywise variance foundations",
+      "paperLabel": "claim:TS-028",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.matching_sign_square_bound",
+        "TensorStability.variance_expansion"
+      ],
+      "reason": "Exact pointwise and finite-sum algebra compiled by Lean."
+    },
+    {
+      "id": "TS-029",
+      "kind": "proposition",
+      "title": "Finite covariance foundations",
+      "paperLabel": "claim:TS-029",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.covariance_identity",
+        "TensorStability.strict_covariance"
+      ],
+      "reason": "Exact finite sum identity and strict comparison kernel checked."
+    },
+    {
+      "id": "TS-030",
+      "kind": "proposition",
+      "title": "Product-array energy",
+      "paperLabel": "claim:TS-030",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.entry_energy_product"
+      ],
+      "reason": "Exact finite product energy identity kernel checked."
+    },
+    {
+      "id": "TS-031",
+      "kind": "proposition",
+      "title": "Exact reflection arithmetic",
+      "paperLabel": "claim:TS-031",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.reflection5_orthogonal",
+        "TensorStability.reflection5_critical_matrix",
+        "TensorStability.triangle5_skew",
+        "TensorStability.cycle5_symmetric",
+        "TensorStability.reflection5_triangle_values",
+        "TensorStability.reflection5_cycle_values",
+        "TensorStability.reflection5_tensor_certificate",
+        "TensorStability.cubic_activation_threshold"
+      ],
+      "reason": "Actual real matrix and rational identities kernel checked; differential interpretation remains pending."
+    },
+    {
+      "id": "TS-032",
+      "kind": "proposition",
+      "title": "Quartic flatness and its exact equality case",
+      "paperLabel": "claim:TS-032",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.quartic_variance",
+        "TensorStability.quartic_lower_bound",
+        "TensorStability.quartic_eq_iff_flat"
+      ],
+      "reason": "Exact energy lower bound and flatness characterization kernel checked."
+    },
+    {
+      "id": "TS-033",
+      "kind": "theorem",
+      "title": "Real subquadratic tensor characterization",
+      "paperLabel": "claim:TS-033",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.real_curve_power_first_derivative_nonzero",
+        "TensorStability.real_curve_power_second_derivative_nonzero",
+        "TensorStability.real_rectangular_curve_second_derivative_nonzero",
+        "TensorStability.real_rectangular_exponential_curvature_nonzero",
+        "TensorStability.real_rectangular_ordered_rotation_curvature_nonzero",
+        "TensorStability.real_local_max_rotation_curvature_nonpos",
+        "TensorStability.real_subquadratic_local_max_trace_test",
+        "TensorStability.frameTensorPower_row_norm",
+        "TensorStability.real_subquadratic_tensor_trace_polynomial",
+        "TensorStability.real_normalized_upper_trace_inequality",
+        "TensorStability.real_subquadratic_tensor_trace_test",
+        "TensorStability.real_tensor_stable_maximum_is_flat",
+        "TensorStability.real_tensor_stable_maximum_iff_flat",
+        "TensorStability.real_trace_positive_rotation_nonzero",
+        "TensorStability.real_subquadratic_finite_positive_rotation",
+        "TensorStability.real_subquadratic_finite_positive_direction"
+      ],
+      "reason": "Fully proved in the stronger rectangular normalized-row domain for1<p<2: every positive actual tensor power is a local maximum on its fixed-row-Gram set iff the original frame is flat. Zero entries are excluded by actual rotations, nonzero scalar/matrix curvature and ordered rotation traces are proved, exact tensor energies give the maximum trace test, and the reversed moment ratio forces flatness. Flat frames achieve the concave Jensen global maximum at every power. Every nonflat frame without zero entries also has a positive second derivative along an explicit nonzero skew generator at a positive finite tensor power; no criticality is required.",
+      "equivalentScopeClaims": [
+        "TS-001"
+      ],
+      "source": "research/full_conjecture/round4/exponents/subquadratic_tensor.tex"
+    },
+    {
+      "id": "TS-034",
+      "kind": "lemma",
+      "title": "Zero entries exclude local maxima (real subquadratic formulation)",
+      "paperLabel": "claim:TS-034",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.real_subquadratic_local_max_no_zero"
+      ],
+      "reason": "Proved in the stronger domain0<p<2 for arbitrary real rectangular normalized-row frames with an actual local maximum on their fixed-row-Gram set. A concrete skew column rotation activates any selected zero entry with nonzero derivative. Finite-energy decomposition, a genuine C2 Taylor central-remainder bound and subquadratic activation dominance rule out the local maximum. No criticality or differentiability of the whole energy at a zero is assumed.",
+      "equivalentScopeClaims": [
+        "TS-002"
+      ],
+      "source": "research/full_conjecture/round4/exponents/subquadratic_tensor.tex"
+    },
+    {
+      "id": "TS-035",
+      "kind": "theorem",
+      "title": "Strict real-power matrix moment bridges",
+      "paperLabel": "claim:TS-035",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.monotone_pair_product_pos",
+        "TensorStability.strict_monotone_covariance",
+        "TensorStability.strict_positive_power_moment",
+        "TensorStability.strict_negative_power_moment",
+        "TensorStability.normalized_positive_power_moment",
+        "TensorStability.normalized_negative_power_moment",
+        "TensorStability.nonnegative_positive_power_moment",
+        "TensorStability.bounded_normalized_power_moments",
+        "TensorStability.row_normalized_power_moments",
+        "TensorStability.square_rpow_abs",
+        "TensorStability.matrix_strict_moment_comparison",
+        "TensorStability.matrix_subquadratic_moment_comparison"
+      ],
+      "reason": "All displayed algebraic statements are kernel-checked. Basis independence and manifold second-variation identification remain separate pending obligations."
+    },
+    {
+      "id": "TS-036",
+      "kind": "theorem",
+      "title": "Elementary symmetric and skew matrix tangent traces",
+      "paperLabel": "claim:TS-036",
+      "status": "proved",
+      "leanDeclarations": [
+        "TensorStability.ordered_skew_coordinate_trace",
+        "TensorStability.ordered_symmetric_coordinate_trace",
+        "TensorStability.skew_contraction_trace",
+        "TensorStability.ordered_skew_contraction_trace",
+        "TensorStability.matrix_ordered_skew_coordinate_trace",
+        "TensorStability.weighted_skew_trace",
+        "TensorStability.symmetric_contraction_trace",
+        "TensorStability.ordered_symmetric_contraction_trace",
+        "TensorStability.matrix_ordered_symmetric_coordinate_trace",
+        "TensorStability.weighted_symmetric_trace"
+      ],
+      "reason": "All displayed algebraic statements are kernel-checked. Basis independence and manifold second-variation identification remain separate pending obligations."
+    }
+  ],
+  "sourceInventory": [
+    {
+      "path": "research/full_conjecture/round4/tensor_trace.tex",
+      "sha256": "d0301288ea7d03f82e48edb859119317407eec543d4aa7ae6b14169c6e927c5c"
+    },
+    {
+      "path": "research/full_conjecture/round3/geometry/tensor_stability.tex",
+      "sha256": "d7edab20a7d701ae3cdf98d05acba53de024df51777881211d282cc292c8fbba"
+    },
+    {
+      "path": "research/full_conjecture/geometry/quartic_traps.tex",
+      "sha256": "a15192eb8b16f6c83c1dcbfc8e0e43b77f075d2f293f833356705725b30bf589"
+    },
+    {
+      "path": "research/full_conjecture/round4/sharpen/activation.tex",
+      "sha256": "f7eabb1faee9079c9c2f7c6dc31217414bc1d1088cf964c916323a2eca5cad12"
+    },
+    {
+      "path": "research/full_conjecture/round4/descent/descent.tex",
+      "sha256": "36e45a29dc44d10eef820a6f28c2dd4f910225e920eefd90b9cdfc61b42bf83c"
+    },
+    {
+      "path": "research/full_conjecture/paper/research.tex",
+      "sha256": "e56f0c00cd3496d634e2ff54592614a61618151295e528be1791b74fee643375"
+    },
+    {
+      "path": "improvement/paper/extensions.tex",
+      "sha256": "853e68859aa892284f342ecf15b81815cd2882ae057097916e8b2838acfd5804"
+    },
+    {
+      "path": "research/full_conjecture/round4/exponents/subquadratic_tensor.tex",
+      "sha256": "875ec0ebc90030431881c6d79123a827b2fa69e63b32492b6afbae568f22cf08"
+    },
+    {
+      "path": "research/full_conjecture/round4/quantitative.tex",
+      "sha256": "74dcb0573c8a88004cc07826fe4199a274be66ef94f9e5ea4eb416f09c1c9d90"
+    },
+    {
+      "path": "research/full_conjecture/round4/trace_body.tex",
+      "sha256": "31365a89adf6bb398392c5293e1b436a68a91f1d11006d739e8d38507e73564e"
+    }
+  ],
+  "supportingDeclarations": [
+    "TensorStability.geometric_activation",
+    "TensorStability.framePowerSum_four_eq_sum",
+    "TensorStability.normalized_quartic_variance_identity",
+    "TensorStability.normalizedQuarticEnergy_ge_one",
+    "TensorStability.framePowerSum_two_eq_rows",
+    "TensorStability.quartic_local_min_power_bound",
+    "TensorStability.roundedSign_is_sign",
+    "TensorStability.roundedSign_distance",
+    "TensorStability.roundedSign_nearest",
+    "TensorStability.quartic_model_envelope_bound",
+    "TensorStability.roundedFrameDistance_le_variance",
+    "TensorStability.normalized_roundedFrameDistance_bound",
+    "TensorStability.quartic_energy_root_bound",
+    "TensorStability.roundedFrameDistance_isLeast",
+    "TensorStability.quartic_root_strict_envelope",
+    "TensorStability.quartic_local_min_distance_rate",
+    "TensorStability.elementary_factored_ceiling_direction",
+    "TensorStability.factored_ratio_range",
+    "TensorStability.factored_tensor_orthogonal",
+    "TensorStability.stationary_implies_symmetric_moment",
+    "TensorStability.factored_tensor_stationary",
+    "TensorStability.isCompact_orthogonal_frames",
+    "TensorStability.exists_orthogonal_energy_minimizer",
+    "TensorStability.optimal_energy_strict_if_no_hadamard",
+    "TensorStability.optimal_energy_all_powers_equality_iff_hadamard",
+    "TensorStability.rectangular_ceiling_direction_nonzero_tangent",
+    "TensorStability.rectangular_factored_ratio_range",
+    "TensorStability.rectangular_factored_tensor_orthogonal",
+    "TensorStability.rectangular_factored_tensor_stationary",
+    "TensorStability.flat_frame_scales_to_partial_hadamard",
+    "TensorStability.reflection_tensor_strict_local_minimum",
+    "TensorStability.reflection_tensor_quartic_energy",
+    "TensorStability.reflection_tensor_quartic_hessian_bound",
+    "TensorStability.normalized_hadamard_is_flat_orthogonal",
+    "TensorStability.exists_nonglobal_reflection_trap",
+    "TensorStability.exists_order28_coordinate_saddle",
+    "TensorStability.reflection5_exact_threshold",
+    "TensorStability.reflection_activation_examples"
+  ],
+  "scope": "Real and complex entrywise p energies, rectangular frames, quantitative flatness, exact activation, factor-extraction and balancing obstructions.",
+  "mainTheoremStatus": "proved",
+  "submissionScope": "Only principal claims mapped to configured, proved Comparator targets are submitted. Excluded statements remain in the paper with explicit status labels.",
+  "formalizationDevelopment": "Paused by the author on 26 November 2026; no further proofs developed in this release preparation."
+}

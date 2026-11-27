@@ -1,0 +1,1485 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Tensor stability, finite-power flatness and geometric obstructions\\for entrywise matrix energies}
+\author{Joshua Mark\thanks{ORCID: \href{https://orcid.org/0009-0003-5905-2382}{0009-0003-5905-2382}. AI tools assisted with derivation, proof development, computation and exposition.}}
+\date{26 November 2026 --- declared formalization scope}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Skew}{\operatorname{Skew}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ph}{\Phi}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an elementary tangent-trace proof that the orthogonal matrices
+whose every self-tensor power locally minimizes entrywise $p$-energy,
+$p>2$, are exactly scaled real Hadamard matrices. The same argument
+characterizes tensor-stable local maxima for $1<p<2$. On the complex
+unitary group the characterization holds for every $p>0$, $p\ne2$,
+including $p=1$. The real endpoint $p=1$ fails. The proof supplies
+explicit finite-power necessary inequalities, a two-column curvature
+certificate, and a dimension-independent quartic flatness estimate.
+These are characterization and instability results, not a proof of
+real Hadamard existence.
+\end{abstract}
+\input{formalization-status}
+
+\section*{Proof and formalization status}
+All 36 principal claim records in \texttt{paper/ALIGNMENT.json} have
+Lean proofs in the accompanying standalone project. The development uses
+pinned Lean and mathlib versions, independent mathlib-only challenge
+statements, source hashes, full builds and axiom audits. Local comparator
+results and their precise source snapshots are recorded in
+\texttt{submission/}; registry verification and independent human expert
+review are separate and are not claimed here.
+
+The formalization includes real and complex matrix curves, the tangent
+trace identities, tensor-stable extremum characterizations, zero-entry
+arguments, sharp moment comparisons, finite activation and quartic
+flatness estimates. It also includes the exact reflection examples,
+canonical polar and partial-trace extraction, and the full independent
+product-image nearest projection. The latter is constructed from a
+smooth chart, with full image coverage proved using compact orthogonal
+groups and the tensor group homomorphism. The conditioning and
+maximal-determinant consequences use an explicitly licensed,
+author-owned standalone port of the multibase existence development.
+
+The complete target list is in \texttt{comparator.json}; this appendix
+also states foundational lemmas used in the proofs. Intentional target
+placeholders occur only in the independent challenge specification,
+not in the proof sources.
+
+\section{Tensor-stable extrema over the real and complex fields}
+Let $F_p(U)=\sum_{ij}|u_{ij}|^p$. A row-orthonormal matrix with $n$
+columns is \emph{flat} if every entry has magnitude $n^{-1/2}$.
+For a square real matrix this says precisely that $\sqrt nU$ is a
+Hadamard matrix. Over $\mathbb C$, it says that $\sqrt nU$ is complex
+Hadamard. We use the real Frobenius metric on the tangent spaces.
+
+\begin{theorem}[Tensor stability]\label{claim:TS-001}\label{thm:unified}
+Let $n\ge2$ and let $U$ be square orthogonal or unitary.
+\begin{enumerate}
+\item Over $\mathbb R$, for every finite $p>2$, all positive
+self-tensor powers of $U$ are local minima of $F_p$ if and only if
+$U$ is flat. For $1<p<2$, replace minima by maxima.
+\item Over $\mathbb C$, for every finite $p>2$, the same local-minimum
+characterization holds. For every $0<p<2$, the local-maximum
+characterization holds, including $p=1$.
+\end{enumerate}
+Every nonflat critical point in the indicated smooth domain has a
+strict second-variation violation at some finite tensor power. For
+$p<2$ this assertion assumes that its entries are nonzero; a matrix
+with a zero entry is already excluded as a local maximum.
+\end{theorem}
+
+The orthogonal $p>2$ conclusion was established in the preceding
+research pass by a factored direction. Here the proof needs neither
+spectral assumptions on a critical matrix nor a factorization of the
+Hessian witness. The real and complex row-Stiefel analogues also hold
+by the same right-action computation below.
+
+\begin{lemma}[Zeros and the strict moment comparison]\label{claim:TS-002}\label{lem:moments}
+For $0<p<2$, a row-orthonormal real or complex matrix with a zero entry
+cannot locally maximize $F_p$ under right unitary or orthogonal
+rotations. For a matrix without zero entries put
+\[
+ q=F_p(U),\quad r=\sum_{ij}|u_{ij}|^{p-2},\quad \rho=\frac{r}{nq}.
+\]
+For $p>2$ the same definitions allow zeros. Then $\rho<1$ when
+$p>2$ and $U$ is nonflat, whereas $\rho>1$ when $0<p<2$ and $U$ is
+nonflat. Equality occurs precisely at flat matrices.
+\end{lemma}
+\begin{proof}
+If $u_{ij}=0$, choose $\ell$ with $u_{i\ell}\ne0$ and rotate columns
+$j,\ell$ through angle $t$. In
+$F_p(U(t))+F_p(U(-t))-2F_p(U)$, entries initially nonzero contribute
+$O(t^2)$, since their linear terms cancel. Initially zero entries
+contribute $2c|t|^p+o(|t|^p)$ with total $c>0$. This is positive for
+small nonzero $t$ because $p<2$, contradicting a local maximum.
+This argument also covers the nondifferentiable range $p\le1$.
+
+For $d$ rows list the $dn$ squared magnitudes as $x_i$, so
+$\sum x_i=d$, and set $a=(p-2)/2$. The identity
+\[
+ dnq-dr=\sum_{i<j}(x_i-x_j)(x_i^a-x_j^a)
+\]
+is strictly positive for $a>0$ and strictly negative for $a<0$
+unless all $x_i$ agree. This proves the assertions.
+\end{proof}
+
+\section{The two tangent-trace identities}
+The real identity is proved explicitly in
+Theorem~\ref{thm:trace-test} below. For a square matrix, the trace over
+a Frobenius-orthonormal skew basis is
+\begin{equation}\label{eq:real-trace}
+ \operatorname{Tr}_{\mathbb R}\operatorname{Hess}F_p(U)
+ =\frac p2\big((p-1)r-(n+p-2)q\big).
+\end{equation}
+The formula here denotes the sum of second derivatives along
+$Ue^{tX}$; it is valid without criticality. At a critical point it
+is the tangent-Hessian trace. The normalized basis is
+$(E_{ab}-E_{ba})/\sqrt2$ for $a<b$.
+
+\begin{lemma}[Complex tangent trace]\label{claim:TS-003}\label{lem:complex-trace}
+For a row-orthonormal complex matrix with $n$ columns,
+\begin{equation}\label{eq:complex-trace}
+ \sum_X\frac{d^2}{dt^2}F_p(Ue^{tX})\bigg|_{t=0}
+ =\frac p2\big(pr-(2n+p-2)q\big),
+\end{equation}
+where the sum is over the Frobenius-orthonormal anti-Hermitian basis
+\[
+ iE_{aa},\qquad (E_{ab}-E_{ba})/\sqrt2,\qquad
+ i(E_{ab}+E_{ba})/\sqrt2\quad(a<b).
+\]
+For $p<2$ assume nonzero entries; for $p>2$ zeros are allowed.
+\end{lemma}
+\begin{proof}
+For a fixed generator, write $z=u_{ij}$, $v=(UX)_{ij}$ and
+$w=(UX^2)_{ij}$. At $z\ne0$, differentiation gives
+\[
+ \frac1p\frac{d^2}{dt^2}|(Ue^{tX})_{ij}|^p\bigg|_{t=0}
+ =|z|^{p-2}|v|^2+(p-2)|z|^{p-4}
+       \big(\Re(\bar zv)\big)^2+|z|^{p-2}\Re(\bar zw).
+\]
+At a zero entry for $p>2$ this second derivative is zero.
+Summing over the stated basis gives, pointwise,
+\[
+ \sum_X |(UX)_{ij}|^2=1,\qquad
+ \sum_X\big(\Re(\bar u_{ij}(UX)_{ij})\big)^2
+       =\frac{|u_{ij}|^2(1-|u_{ij}|^2)}2,
+ \qquad \sum_X X^2=-nI.
+\]
+For the middle identity, the diagonal imaginary generator contributes
+zero; each real and imaginary off-diagonal pair contributes
+$|u_{ij}|^2|u_{ia}|^2/2$. The first identity uses the same pairs and
+the unit norm of row $i$. Substitution and summation over entries
+give \eqref{eq:complex-trace}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unified}]
+At $U^{\otimes k}$ the column number is $n^k$ and the two moments are
+$q^k,r^k$. Dividing the real trace by $pn^kq^k/2$ gives
+\[
+ (p-1)\rho^k-1-\frac{p-2}{n^k}.
+\]
+For a nonflat matrix this is eventually negative for $p>2$, and
+eventually positive for $1<p<2$. Dividing the complex trace by the
+same positive quantity gives
+\[
+ p\rho^k-2-\frac{p-2}{n^k},
+\]
+which is eventually negative for $p>2$ and eventually positive for
+every $0<p<2$. A negative trace has a negative summand, and a positive
+trace has a positive summand. This contradicts the appropriate local
+extremum. Lemma~\ref{lem:moments} handles zeros in the maximum case.
+At critical points the exhibited second derivatives are Hessian
+violations. Jensen inequality gives the converse: flat matrices are
+global minima for $p>2$, global maxima for $0<p<2$, and remain flat
+under tensor powers. The row-orthonormal argument is identical; the
+right-rotation curves remain in its manifold.
+\end{proof}
+
+For example, sufficient strict-violation powers in the complex case
+are $k>\log(p/2)/\log(1/\rho)$ for $p>2$ and
+$k>\log(2/p)/\log\rho$ for $0<p<2$. These bounds need not be sharp.
+The real maximum bound is $k>\log(1/(p-1))/\log\rho$.
+Criticality of the seed propagates to tensor powers in the nonzero
+domain: if $W=|U|^{p-2}\circ U$, criticality means $U^*W$ is
+self-adjoint, and the corresponding tensor matrix is $(U^*W)^{\otimes k}$.
+
+\section{Endpoints, prior work, and the existence gap}
+At $p=2$ the energy is constant. The real endpoint $p=1$ fails:
+for every $n>4$, $U=2J_n/n-I_n$ is nonflat, orthogonal, and all its
+self-tensor powers are strict local maxima of $F_1$ on the real
+orthogonal group. Indeed its sign matrix is $A=J_n-2I_n$, and
+\[
+ U^TA=(1-4/n)J_n+2I_n\succ0.
+\]
+Near $U$ the signs are fixed, so the Hessian is
+$-\operatorname{tr}(U^TA X^TX)<0$ for nonzero real skew $X$.
+Tensor powers preserve positivity of this critical matrix.
+This endpoint behavior is consistent with the established real
+almost-Hadamard theory~\cite{BN,BNZ}.
+
+The complex almost-Hadamard conjecture of Banica and Nechita asks
+whether a \emph{single} local maximum of $F_1$ on $U(n)$ must be
+flat~\cite{Complex}. Our complex theorem assumes local maximality at
+\emph{every} self-tensor power. It therefore does not settle that
+stronger one-copy conjecture. In particular, tensor closure of a
+class of balanced critical points does not establish tensor closure
+of local maxima.
+
+For real Hadamard existence the missing implication is different:
+compactness supplies a local or global minimum in each dimension,
+but it does not supply one whose every tensor power is locally
+minimizing. Lifting and improving a nonflat point changes the
+dimension. Neither this theorem nor its quantitative corollaries
+extract an original-dimensional Hadamard matrix.
+\section{A trace certificate and quantitative finite-power stability}
+This section gives a second proof of tensor destabilization, using the
+trace of the entire tangent Hessian. It produces a two-column rotation
+in the lifted dimension and a bound on the energy of any matrix whose
+specified tensor power is locally minimizing. Neither conclusion
+supplies a descent in the original dimension.
+
+Let $U\in\mathbb R^{d\times n}$ have orthonormal rows, $1\le d\le n$,
+$n\ge2$, and let $p>2$. Write
+\[
+ q=\sum_{ij}|u_{ij}|^p,\qquad r=\sum_{ij}|u_{ij}|^{p-2},
+ \qquad \rho=\frac{r}{nq}.
+\]
+By strict Chebyshev inequality, $0<\rho\le1$, with equality exactly
+when every entry has magnitude $n^{-1/2}$.
+
+\begin{theorem}[Finite-power trace test]\label{claim:TS-004}\label{thm:trace-test}
+If $U^{\otimes k}$ is a local minimum of the entrywise $p$-energy on
+the row-Stiefel manifold, then
+\begin{equation}\label{eq:trace-test}
+ (p-1)\rho^k\ \ge\ 1+\frac{p-2}{n^k}.
+\end{equation}
+In particular, a nonflat $U$ has a strictly negative second variation
+along a single two-column rotation of $U^{\otimes k}$ whenever
+$k>\log(p-1)/\log(1/\rho)$. The second-variation conclusion does not
+require that $U$ be critical.
+\end{theorem}
+
+\begin{proof}
+For any real row-orthonormal $V$ with $N$ columns, let
+$Q=\sum |v_{ij}|^p$ and $R=\sum |v_{ij}|^{p-2}$. For
+$X_{ab}=E_{ab}-E_{ba}$, direct differentiation of
+$F_p(Ve^{tX_{ab}})$ gives
+\begin{align*}
+ \frac1p\frac{d^2}{dt^2}F_p(Ve^{tX_{ab}})\bigg|_{t=0}
+ ={}&(p-1)\sum_i\bigl(|v_{ia}|^{p-2}v_{ib}^2
+               +|v_{ib}|^{p-2}v_{ia}^2\bigr)\\
+ &-\sum_i\bigl(|v_{ia}|^p+|v_{ib}|^p\bigr).
+\end{align*}
+Summing over $a<b$ and using $\sum_bv_{ib}^2=1$ yields
+\begin{equation}\label{eq:curvature-trace}
+ \frac1p\sum_{a<b}\frac{d^2}{dt^2}F_p(Ve^{tX_{ab}})\bigg|_{t=0}
+   =(p-1)R-(N+p-2)Q.
+\end{equation}
+For $V=U^{\otimes k}$ we have $N=n^k$, $Q=q^k$, $R=r^k$.
+A local minimum has nonnegative second derivative on every such
+curve, which gives \eqref{eq:trace-test}. If
+$(p-1)\rho^k<1$, the displayed sum is strictly negative; at least one
+of its summands is strictly negative. Smoothness at zero is valid
+because $p>2$.
+\end{proof}
+
+The column pair can be checked without forming the tensor matrix.
+Define $c_a=\sum_i|u_{ia}|^p$ and
+$D_{ab}=\sum_i|u_{ia}|^{p-2}u_{ib}^2$. For distinct column words
+$\mathbf a,\mathbf b\in\{1,\ldots,n\}^k$, the second derivative divided
+by $p$ is exactly
+\[
+ (p-1)\left(\prod_{j=1}^kD_{a_jb_j}
+             +\prod_{j=1}^kD_{b_ja_j}\right)
+       -\prod_{j=1}^kc_{a_j}-\prod_{j=1}^kc_{b_j}.
+\]
+This is an explicit certificate formula, not a claim of a polynomial
+time search algorithm. A two-column rotation of a tensor matrix
+usually does not factor as rotations of its original factors.
+
+\begin{corollary}[Dimension-independent quartic stability bound]\label{claim:TS-005}
+\label{cor:quartic-rate}
+Let $e=nF_4(U)/d\ge1$. If $U^{\otimes k}$ is a local minimum, then
+\[
+ e\le \left(\frac{3}{1+2/n^k}\right)^{1/k}<3^{1/k}.
+\]
+Furthermore
+\[
+ \sum_{ij}\left(u_{ij}^2-\frac1n\right)^2
+      =\frac dn(e-1),\qquad
+ \frac1d\min_{H\in\{\pm1\}^{d\times n}}
+       \left\|U-\frac H{\sqrt n}\right\|_F^2
+      \le e-1<3^{1/k}-1.
+\]
+Thus the normalized squared distance to a flat sign array is
+$O(1/k)$, uniformly in the matrix dimensions.
+\end{corollary}
+
+\begin{proof}
+At $p=4$ we have $r=d$, hence $\rho=1/e$; apply
+\eqref{eq:trace-test}. The first distance identity follows by expanding
+the square and using $\sum u_{ij}^2=d$. Choose each sign of $H$ to
+match $u_{ij}$ (arbitrarily at zero) and use
+\[
+ (|u_{ij}|-n^{-1/2})^2
+ =\frac{(u_{ij}^2-n^{-1})^2}{(|u_{ij}|+n^{-1/2})^2}
+ \le n(u_{ij}^2-n^{-1})^2.
+\]
+Finally $3^{1/k}-1\sim(\log3)/k$.
+\end{proof}
+
+The closest flat sign array in this estimate need not have orthogonal
+rows. The estimate therefore proves neither a nearby Hadamard matrix
+nor Hadamard existence. It quantifies a necessary condition on local
+minima in tensor powers.
+
+\subsection{Complex flatness and collision entropy}
+For complex row-orthonormal $U$, put again $e=nF_4(U)/d$. The complex
+trace identity gives the slightly stronger necessary condition
+\[
+ e\le\left(\frac{2}{1+1/n^k}\right)^{1/k}<2^{1/k}
+\]
+when $U^{\otimes k}$ is locally minimizing. The same variance identity
+holds with $u_{ij}^2$ replaced by $|u_{ij}|^2$; replacing signs by
+arbitrary unit complex phases gives the corresponding distance bound.
+This follows by choosing the phase of each entry to match $u_{ij}$.
+
+There is a direct information-theoretic interpretation of both bounds.
+Define a probability distribution on the $dn$ entry positions by
+$P_{ij}=|u_{ij}|^2/d$, and let $Q_{ij}=1/(dn)$ be uniform. Its
+order-two R\'enyi divergence from uniform, here defined explicitly, is
+\[
+ D_2(P\Vert Q)=\log\sum_{ij}\frac{P_{ij}^2}{Q_{ij}}
+             =\log e.
+\]
+The entry distribution of $U^{\otimes k}$ is $P^{\otimes k}$, so
+$D_2(P^{\otimes k}\Vert Q^{\otimes k})=kD_2(P\Vert Q)$.
+Consequently finite-power local minimality forces
+\[
+ D_2(P\Vert Q)<\frac{\log3}{k}\quad\text{over }\mathbb R,
+ \qquad
+ D_2(P\Vert Q)<\frac{\log2}{k}\quad\text{over }\mathbb C.
+\]
+This expresses the curvature test as an entropy-deficit bound. It
+does not assert that an arbitrary nearly uniform entry distribution
+can be realized by a flat orthogonal matrix of the original size.
+
+
+\section{A factored activation proof and rectangular extensions}
+For $n\ge2$ and $2<p<\infty$, define
+\[
+ F_p(U)=\sum_{i,j=1}^n |u_{ij}|^p\qquad(U\in O(n)).
+\]
+Call $U$ flat if all its entries have magnitude $1/\sqrt n$.
+Flatness is equivalent to $\sqrt nU$ being a Hadamard matrix.
+Jensen's inequality and $\sum u_{ij}^2=n$ give
+\[
+ F_p(U)\ge n^{2-p/2},
+\]
+with equality exactly when $U$ is flat. Entrywise norm optimization
+and its differential framework have been studied in the almost-Hadamard
+literature~\cite{BN}. Our assertion concerns stability under arbitrary
+\emph{self-tensor powers}, not just the landscape at one fixed order.
+
+\begin{theorem}[Finite tensor destabilization]\label{claim:TS-006}\label{thm:main}
+Let $U\in O(n)$ be a nonflat critical point of $F_p$. Put
+\[
+ q=\sum_{ij}|u_{ij}|^p,\qquad
+ r=\sum_{ij}|u_{ij}|^{p-2},\qquad
+ b=\frac{r+q}{(n+1)q}.
+\]
+Then $0<b<1$. For some positive integer $k$, the critical point
+$U^{\otimes k}\in O(n^k)$ has a nonzero skew-symmetric tangent
+generator $X$ such that
+\[
+ \left.\frac{d^2}{dt^2}F_p(U^{\otimes k}e^{tX})\right|_{t=0}<0.
+\]
+One may take
+\begin{equation}\label{eq:kbound}
+ k=2+\left\lceil\frac{\log(p-1)}{\log(1/b)}\right\rceil.
+\end{equation}
+The direction can be chosen in the factored form
+$X=Y\otimes Z^{\otimes(k-1)}$, with $Y$ skew-symmetric and $Z$
+symmetric. Both may be chosen from elementary matrix bases.
+\end{theorem}
+
+The result allows zero entries. The function $|x|^p$ is $C^2$ on the
+whole real line for every $p>2$, with second derivative zero at zero.
+No spectral positivity assumption on the critical-point matrix below
+is needed.
+
+\section{Derivative and trace identities}
+Write
+\[
+ W=\bigl(|u_{ij}|^{p-2}u_{ij}\bigr)_{ij},\qquad M=U^{\mathsf T}W.
+\]
+Differentiation in skew directions shows that criticality is equivalent
+to $M$ being symmetric. Its trace is $q$.
+For any real $n\times n$ matrix $V$, set
+\[
+ T(V)=\sum_{ij}|u_{ij}|^{p-2}(UV)_{ij}^2,\qquad
+ S(V)=\tr(M V^{\mathsf T}V).
+\]
+We always have $T(V)\ge0$, but individual values of $S$ may be negative.
+For a skew-symmetric $V$,
+\begin{equation}\label{eq:hessian}
+ \left.\frac{d^2}{dt^2}F_p(Ue^{tV})\right|_0
+ =p\bigl((p-1)T(V)-S(V)\bigr).
+\end{equation}
+Indeed the unreduced second derivative is
+$p(p-1)\sum |u_{ij}|^{p-2}(UV)_{ij}^2+
+p\tr(W^{\mathsf T}UV^2)$; symmetry of $M$ and
+$V^2=-V^{\mathsf T}V$ give the formula.
+
+\begin{lemma}[Symmetric and skew trace sums]\label{claim:TS-007}\label{lem:traces}
+Let $\mathcal B_+$ and $\mathcal B_-$ be Frobenius-orthonormal bases
+of the symmetric and skew-symmetric matrices respectively. Then
+\begin{align*}
+ \sum_{Z\in\mathcal B_+}T(Z)&=(r+q)/2,&
+ \sum_{Z\in\mathcal B_+}S(Z)&=(n+1)q/2,\\
+ \sum_{Y\in\mathcal B_-}T(Y)&=(r-q)/2,&
+ \sum_{Y\in\mathcal B_-}S(Y)&=(n-1)q/2.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For the unit row vector $u_i$ of $U$, the squared norms of the
+symmetric and skew projections of $u_i^{\mathsf T}e_j^{\mathsf T}$
+are $(1+u_{ij}^2)/2$ and $(1-u_{ij}^2)/2$. Equivalently, direct
+summation over $E_{ii}$ and $(E_{ij}\pm E_{ji})/\sqrt2$ gives
+\[
+ \sum_{Z\in\mathcal B_\pm}(UZ)_{ij}^2
+ =\frac{1\pm u_{ij}^2}{2}.
+\]
+Multiply by $|u_{ij}|^{p-2}$ and sum to obtain the $T$ identities.
+The same elementary bases satisfy
+\[
+ \sum_{Z\in\mathcal B_\pm}Z^{\mathsf T}Z
+ =\frac{n\pm1}{2}I_n.
+\]
+Taking their trace product with $M$ proves the $S$ identities.
+\end{proof}
+
+\begin{lemma}[Strict moment inequality]\label{claim:TS-008}\label{lem:cheb}
+For a nonflat $U$, $q\le r<nq$.
+\end{lemma}
+\begin{proof}
+The first inequality follows from $|u_{ij}|\le1$. For the second,
+list the $n^2$ squared entries as $x_1,\ldots,x_{n^2}$ and put
+$a=(p-2)/2>0$. Then $\sum x_i=n$, $\sum x_i^a=r$, and
+$\sum x_i^{a+1}=q$. Strict Chebyshev inequality follows directly from
+\[
+ n^2q-nr
+ =\sum_{i<j}(x_i-x_j)(x_i^a-x_j^a)>0.
+\]
+Every summand is nonnegative; at least one is positive because the
+$x_i$ are not all equal. This argument includes zero entries.
+\end{proof}
+
+\begin{lemma}[Ratio selection without positivity of every denominator]\label{claim:TS-009}
+Suppose finitely many pairs $(T_i,S_i)$ have $T_i\ge0$ and
+$\sum S_i>0$. Some $i$ has $S_i>0$ and
+\[
+ T_i/S_i\le\frac{\sum T_j}{\sum S_j}.
+\]
+\end{lemma}
+\begin{proof}
+Set the displayed aggregate ratio to $c\ge0$. If all positive-$S_i$
+terms had $T_i>cS_i$, while nonpositive-$S_i$ terms satisfy
+$T_i\ge0\ge cS_i$, summing would contradict the definition of $c$.
+\end{proof}
+
+\section{Proof of tensor destabilization}
+Apply the trace sums and ratio-selection lemma to choose $Y\in
+\mathcal B_-$ and $Z\in\mathcal B_+$ with positive $S$-values and
+\[
+ \alpha:=\frac{T(Y)}{S(Y)}
+ \le\frac{r-q}{(n-1)q}<1,\qquad
+ \beta:=\frac{T(Z)}{S(Z)}\le b<1.
+\]
+The upper bound on $\alpha$ is nonnegative, and the choices exist
+because $n\ge2$ and $q>0$.
+
+At the tensor power, $W_k=W^{\otimes k}$ and $M_k=M^{\otimes k}$.
+Hence $U^{\otimes k}$ is still critical. For
+$X=Y\otimes Z^{\otimes(k-1)}$, which is nonzero and skew-symmetric,
+tensor factorization of the sums and traces gives
+\[
+ T_k(X)=T(Y)T(Z)^{k-1},\qquad
+ S_k(X)=S(Y)S(Z)^{k-1}.
+\]
+Its Hessian is therefore
+\begin{equation}\label{eq:tensorhessian}
+ pS(Y)S(Z)^{k-1}
+ \bigl((p-1)\alpha\beta^{k-1}-1\bigr).
+\end{equation}
+If $\alpha=0$, $k=1$ already works. Otherwise, choose $k$ as in
+\eqref{eq:kbound}. Since $\alpha<1$, $\beta\le b<1$, and
+$k-1>\log(p-1)/\log(1/b)$, the bracket is negative. This proves
+Theorem~\ref{thm:main}.
+
+\begin{corollary}[Characterization by tensor stability]\label{claim:TS-010}
+For $p>2$, the following are equivalent for $U\in O(n)$:
+\begin{enumerate}
+\item Every positive self-tensor power of $U$ is a local minimum of
+the entrywise $p$-energy in its ambient orthogonal group.
+\item Every positive self-tensor power is critical with positive
+semidefinite tangent Hessian.
+\item $U$ is flat, so $\sqrt nU$ is a Hadamard matrix.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first implication is the second-order necessary condition. The
+theorem proves the second implication to flatness. If $U$ is flat,
+every tensor power is flat and attains the Jensen lower bound globally.
+\end{proof}
+
+\begin{corollary}[Strict eventual submultiplicativity]\label{claim:TS-011}
+Let $m_p(n)=\min_{U\in O(n)}F_p(U)$. If there is no Hadamard matrix
+of order $n$, then for some positive $k$,
+\[
+ m_p(n^k)<m_p(n)^k.
+\]
+Equivalently, equality for every $k$ occurs precisely when order $n$
+admits a Hadamard matrix.
+\end{corollary}
+\begin{proof}
+Compactness gives a minimizer $U$, which is critical and nonflat under
+the hypothesis. The negative Hessian direction strictly decreases
+$F_p$ near $U^{\otimes k}$, whose value is $m_p(n)^k$. Conversely a
+flat matrix and all its tensor powers attain the Jensen lower bounds.
+\end{proof}
+
+\begin{corollary}[Rectangular row-orthonormal frames]\label{claim:TS-012}
+The tensor-destabilization theorem and tensor-stability characterization
+also hold on
+\[
+ \operatorname{St}(d,n)=\{U\in\R^{d\times n}:UU^{\mathsf T}=I_d\},
+ \qquad 1\le d\le n,\quad n\ge2.
+\]
+Here flat means every entry has magnitude $1/\sqrt n$, so the scaled
+matrix is a rectangular partial Hadamard matrix. The tensor powers have
+shape $d^k\times n^k$, and the same bound~\eqref{eq:kbound} uses the
+number $n$ of columns.
+\end{corollary}
+\begin{proof}
+Right multiplication by $O(n)$ acts transitively on this Stiefel
+manifold, so criticality is again equivalent to symmetry of the
+$n\times n$ matrix $M=U^{\mathsf T}W$. All rows still have norm one,
+so both trace-sum identities are unchanged. For strict Chebyshev, there
+are now $dn$ squared entries summing to $d$; the same pair sum is
+$dnq-dr>0$ unless every entry is flat. Thus $r<nq$ still holds and
+the ratio and tensor arguments apply without change. Positive
+$S(Y),S(Z)$ ensure that $UY$ and $UZ$ are nonzero. Indeed, if
+$UV=0$ for a symmetric or skew $V$, then $VU^{\mathsf T}=0$ and
+$V$ annihilates the range of $M$, implying $S(V)=0$.
+The factored actual tangent is therefore nonzero. Finally flat row frames minimize the energy
+globally, by Jensen separately on each unit row, with value
+$d n^{1-p/2}$.
+\end{proof}
+
+
+\section{A quartic obstruction to a benign optimization landscape}
+The previous note ruled out a naive local-maximization argument for
+the entrywise one-norm. We now test the smoother alternative
+\[
+ Q(U)=\sum_{ij}u_{ij}^4\qquad(U\in O(n)).
+\]
+It satisfies $Q(U)\ge1$, with equality exactly when $\sqrt nU$ is a
+Hadamard matrix. The arbitrary-exponent framework is classical \cite{BN}; the calculations below give the explicit specialization used here.
+
+\begin{proposition}[An infinite family of strict quartic traps]\label{claim:TS-013}
+Let $A=2J_5/5-I_5$, and let $B=H/\sqrt k$ for any Hadamard matrix
+$H$ of order $k$. Then $U=A\otimes B$ is a strict local minimum of
+$Q$ on $O(5k)$, with value $29/25$. In fact its Hessian obeys
+\[
+ \left.\frac{d^2}{dt^2}Q(Ue^{tX})\right|_{t=0}
+ \ge\frac4{5k}\|X\|_F^2
+ \qquad(X^{\mathsf T}=-X).
+\]
+For $k=4\cdot2^a$, these are nonglobal local minima at the admissible
+orders $20\cdot2^a$.
+\end{proposition}
+\begin{proof}
+For an orthogonal matrix $V$, entrywise differentiation gives
+\begin{align*}
+ \left.\frac{d}{dt}Q(Ve^{tX})\right|_{0}
+ &=4\operatorname{tr}((V^{\circ3})^{\mathsf T}VX),\\
+ \left.\frac{d^2}{dt^2}Q(Ve^{tX})\right|_{0}
+ &=12\sum_{ij}v_{ij}^2(VX)_{ij}^2
+   +4\operatorname{tr}((V^{\circ3})^{\mathsf T}VX^2).
+\end{align*}
+At the claimed $U$, the symmetric matrix
+\[
+ M=U^{\mathsf T}U^{\circ3}
+  =\left(\frac7{25}I_5-\frac6{125}J_5\right)\otimes\frac1kI_k
+\]
+has eigenvalues $1/(25k)$ and $7/(25k)$. Thus $U$ is stationary.
+Its smallest squared entry is $4/(25k)$. Since
+$\|UX\|_F=\|X\|_F$ and $X^2=-X^{\mathsf T}X$,
+\[
+ Q''(0)\ge\left(\frac{48}{25k}-\frac{28}{25k}\right)\|X\|_F^2
+ =\frac4{5k}\|X\|_F^2.
+\]
+The positive definite tangent Hessian proves strict local minimality.
+Direct summation gives $Q(A)=29/25$ and $Q(B)=1$, hence the stated
+value. A Hadamard matrix of order $20$ is furnished by an explicit
+Paley-type sign matrix based on the quadratic residues modulo $19$
+\cite{Paley}; its complete integer Gram identity is checked by the Lean
+kernel. Tensoring it with the Sylvester
+matrix of order $2^a$ gives a point of value one at the same order.
+Consequently these local minima are not global.
+\end{proof}
+
+The obstruction is uniform, not an inference from numerical Hessian
+eigenvalues. The exact script checks the algebra at orders $20,40,80$.
+It shows that changing the one-norm objective to the fourth-power
+objective does not by itself remove the false-minimum problem.
+
+\begin{proposition}[Coordinate rotations can miss a descent direction]\label{claim:TS-014}
+At order $28$, let
+$U=(2J_7/7-I_7)\otimes(H_4/2)$. This matrix is stationary for $Q$.
+Every single Givens rotation has strictly positive second derivative,
+but a joint tangent direction has negative second derivative.
+\end{proposition}
+\begin{proof}
+For $A_n=2J_n/n-I_n$, direct substitution in the Hessian formula yields
+\[
+ \left.\frac{d^2}{dt^2}Q(A_ne^{tX})\right|_0
+ =-\frac{4(n-6)}n\|X\|_F^2
+  +\frac{8(n^2-16)}{n^3}\|X\one\|^2.
+\]
+Take $n=7$. A single Givens direction in the tensor matrix has
+curvature $34/343$ when its two coordinates belong to distinct
+order-seven blocks, and $412/343$ when they belong to the same block.
+Both are positive. Set
+$X_0=E_{01}+E_{12}-E_{02}$, where
+$E_{ij}=e_ie_j^{\mathsf T}-e_je_i^{\mathsf T}$. Then
+$X_0\one=0$ and $\|X_0\|_F^2=6$. The joint direction
+$X=X_0\otimes I_4$ gives curvature $-24/7$, since the fourth-power
+objective of the normalized Hadamard tensor factor is one.
+All values are also checked by the exact full tangent Hessian script.
+\end{proof}
+Thus testing all coordinate-pair second derivatives is not a sufficient
+second-order test even at an admissible order. This matters when
+importing coordinate descent or block-rotation methods from numerical
+optimization. The first proposition supplies genuine strict minima;
+the second supplies a different failure, namely a saddle hidden from
+every individual coordinate rotation.
+
+\section{Exact activation indices: more than two copies may be necessary}
+
+Put $F_p(U)=\sum_{ij}|u_{ij}|^p$ on $O(n)$, where $p>2$.
+A negative tangent Hessian means negative second derivative along
+$Ue^{tX}$ for a real skew-symmetric $X$. This note sharpens the finite tensor activation theorem with exact examples; it does not establish Hadamard existence.
+
+\begin{theorem}[Exact reflection activation threshold]\label{claim:TS-015}\label{ts:activation}
+Let $A=2J_5/5-I_5$, $s=p-2$, and
+\[
+ b=2/5,\qquad c=(3/5)^{p-1}+(2/5)^{p-1},\qquad
+ R(p)=c/b^s=\tfrac35(\tfrac32)^s+\tfrac25.
+\]
+For every positive integer $k$, the least eigenvalue of the tangent
+Hessian of $F_p$ at $A^{\otimes k}$, with the Frobenius metric on
+skew generators, is exactly
+\[
+ \lambda_k=p\big((p-1)b^{ks}-c^k\big).
+\]
+Consequently it is a strict local minimum if $R(p)^k<p-1$, has positive
+semidefinite singular Hessian if equality holds, and has a negative
+tangent direction if $R(p)^k>p-1$. The first negative-Hessian power is
+\[
+ k_-(p)=\left\lfloor\frac{\log(p-1)}{\log R(p)}\right\rfloor+1.
+\]
+The equality case does not assert local minimality.
+\end{theorem}
+\begin{proof}
+Write $d=(3/5)^{p-1}$ and $e=(2/5)^{p-1}$. The entrywise gradient
+matrix is $W=eJ_5-(d+e)I_5$, so $M=A^TW$ is symmetric and $A$ is
+critical. On $\mathbf1^\perp$, $M$ has eigenvalue $c=d+e$, while on
+$\mathbf1$ it has eigenvalue $h=-d+4e$. For $p>2$,
+$3e<2d$, hence $-c<h<c$. Thus $\|M\|_{\rm op}=c$.
+Tensor multiplicativity gives criticality and $M_k=M^{\otimes k}$.
+Every entry of $A^{\otimes k}$ has magnitude at least $b^k$.
+For any skew $X$, orthogonality and the operator norm bound imply
+\[
+ T_k(X):=\sum_{ij}|(A^{\otimes k})_{ij}|^s
+                 ((A^{\otimes k}X)_{ij})^2\ge b^{ks}\|X\|_F^2,
+ \qquad
+ S_k(X):=\tr(M_kX^TX)\le c^k\|X\|_F^2.
+\]
+Here the last bound remains valid if $M_k$ has negative eigenvalues.
+The derivative identity $F_p''=p[(p-1)T_k-S_k]$ gives the claimed
+lower bound for the least Hessian eigenvalue.
+
+To attain it, take a skew matrix $Y$ supported on the oriented triangle
+$0\to1\to2\to0$, with entries $+1$ on these three edges and $-1$
+on reversed edges. Take symmetric $Z$ supported on the undirected
+cycle $0,1,2,3,0$, with successive edge values $+1,-1,+1,-1$.
+Both have zero diagonal and zero row and column sums. Consequently
+$AY=-Y$, $AZ=-Z$, and $MY=cY$, $MZ=cZ$.
+For $X=Y\otimes Z^{\otimes(k-1)}$, each nonzero entry has distinct
+row and column indices in every coordinate. Thus it encounters only
+magnitude-$b^k$ entries of $A^{\otimes k}$ in $T_k$, and
+\[
+ T_k(X)=b^{ks}\|X\|_F^2,\qquad S_k(X)=c^k\|X\|_F^2.
+\]
+The matrix $X$ is nonzero and skew, proving sharpness. Positive
+definite Hessian at a critical point yields a strict local minimum.
+\end{proof}
+
+\begin{corollary}[Two copies do not suffice]\label{claim:TS-016}
+For $p=3$, $A$ and $A^{\otimes2}$ are strict local minima, while
+$A^{\otimes3}$ has a negative tangent direction. For $p=201/100$,
+the first four tensor powers are strict local minima, while the fifth
+has a negative tangent direction.
+\end{corollary}
+\begin{proof}
+At $p=3$, $R=13/10$ and $R^2<2<R^3$.
+For $p=201/100$, exact integer exponentiation verifies
+\[
+ (1004062/10^6)^{100}<3/2<(1004063/10^6)^{100}.
+\]
+Put $a=\frac35(1004062/10^6)+\frac25$ and
+$z=\frac35(1004063/10^6)+\frac25$. Exact rational arithmetic gives
+$z^4<101/100<a^5$. Hence $R^4<p-1<R^5$.
+\end{proof}
+
+The example at $p=3$ refutes universal two-copy negative-Hessian
+activation, including when the seed is a strict local minimum.
+The first-power dimension here is five, so it is not itself an
+admissible Hadamard order. Tensoring with a normalized Hadamard matrix
+also preserves this exact Hessian classification: the minimum entry
+weight and the operator norm of the critical matrix both acquire
+the same positive factor. An attaining generator is the generator
+above tensored with the identity on the flat factor. Thus taking
+$A\otimes(H_4/2)$ gives the same examples in initial dimension twenty.
+For its $k$th self-power the flat factor has order $4^k$; the Hessian
+least eigenvalue is multiplied by $(4^k)^{-(p-2)/2}$.
+
+All activation indices in this specific family are at most five.
+Indeed convexity of $\log(\frac35e^{s\log(3/2)}+\frac25)$ gives
+$\log R\ge\frac35s\log(3/2)$, whereas $\log(1+s)<s$.
+Since $3\log(3/2)>1$, it follows that $5\log R>\log(p-1)$.
+Moreover the threshold tends to $5/(3\log(3/2))\simeq4.1105$ as
+$p\downarrow2$. This proves that five is attained, but does not
+settle whether other critical points require arbitrarily many copies.
+
+\section{Interaction-only descent and an obstruction to dimension reduction}
+\label{sec:interaction-descent}
+
+Throughout this section $p>2$, $U\in O(n)$ is critical for
+$F_p(U)=\sum_{ij}|u_{ij}|^p$, and $n\ge2$. Use the quantities
+$q,r,T,S,M$ from the tensor-stability theorem. The following refinement
+locates the destabilizing direction entirely outside the tangent space
+of independently varying tensor factors.
+
+\begin{proposition}[Trace-free activation]\label{claim:TS-017}
+If $U$ is nonflat, there are a skew-symmetric $Y$ and a symmetric
+trace-zero $Z$ with $S(Y),S(Z)>0$ such that
+\[
+ \alpha=\frac{T(Y)}{S(Y)}\le\frac{r-q}{(n-1)q}<1,
+ \qquad
+ \beta=\frac{T(Z)}{S(Z)}\le
+ b_0:=\frac{nr+(n-2)q}{(n+2)(n-1)q}<1.
+\]
+Moreover $0<b_0<b=(r+q)/((n+1)q)$. For any integer $k\ge2$ satisfying
+$(p-1)\alpha\beta^{k-1}<1$, the generator
+$X=Y\otimes Z^{\otimes(k-1)}$ gives negative tangent Hessian at
+$U^{\otimes k}$. One sufficient choice is
+\[
+ k=2+\left\lceil\frac{\log(p-1)}{\log(1/b_0)}\right\rceil.
+\]
+\end{proposition}
+\begin{proof}
+In the symmetric matrices, the scalar direction $I_n/\sqrt n$ is
+orthogonal to the trace-zero subspace. Its $T$- and $S$-values both
+equal $q/n$. Subtracting these from the symmetric trace sums gives,
+for any Frobenius-orthonormal basis $\mathcal B_0$ of the symmetric
+trace-zero matrices,
+\[
+ \sum_{Z\in\mathcal B_0}T(Z)=\frac{r+q}{2}-\frac qn,
+ \qquad
+ \sum_{Z\in\mathcal B_0}S(Z)=\frac{(n+1)q}{2}-\frac qn.
+\]
+The second sum is positive. The ratio-selection argument therefore
+produces the asserted $Z$; the skew selection is unchanged.
+The strict inequality $r<nq$ gives $b_0<1$, and direct subtraction gives
+\[
+ b-b_0=\frac{2(nq-r)}{(n+1)(n+2)(n-1)q}>0.
+\]
+The numerator of $b_0$ is positive, including $n=2$, because $r>0$.
+The tensor Hessian factors as
+$pS(Y)S(Z)^{k-1}((p-1)\alpha\beta^{k-1}-1)$.
+This proves both negativity and the sufficient bound.
+\end{proof}
+
+\begin{proposition}[The descent is invisible to one-factor tangents]\label{claim:TS-018}
+Let $k\ge2$, and let $X$ be a trace-free activating generator as above.
+Every one-factor partial trace of $X$ vanishes. Equivalently, $X$ is
+Frobenius-orthogonal to
+\[
+ \mathcal L_k=\left\{
+ \sum_{a=1}^k I^{\otimes(a-1)}\otimes A_a\otimes
+ I^{\otimes(k-a)}: A_a^{\mathsf T}=-A_a\right\}.
+\]
+This is the relative tangent space of the manifold of independent
+tensor factors at $U^{\otimes k}$.
+\end{proposition}
+\begin{proof}
+For elementary tensors, the partial trace retaining factor $a$ is
+the $a$th factor multiplied by the traces of all the others.
+For $a=1$, it contains $(\operatorname{tr}Z)^{k-1}=0$.
+For $a>1$, it contains $\operatorname{tr}Y=0$. Partial trace is adjoint
+to insertion of identities, proving the orthogonality statement.
+Differentiating $\bigotimes_a(Ue^{tA_a})$ gives
+$U^{\otimes k}\sum_a I^{\otimes(a-1)}\otimes A_a\otimes
+I^{\otimes(k-a)}$. Left multiplication by the orthogonal
+$U^{\otimes k}$ preserves the Frobenius inner product.
+\end{proof}
+
+\begin{proposition}[Independent factors cannot realize the lifted gain]\label{claim:TS-019}
+Suppose $U$ is a local minimum of $F_p$ on $O(n)$ and put $q=F_p(U)$.
+Then $U^{\otimes k}$ is a local minimum of $F_p$ restricted to the
+manifold of independent tensor factors, for every $k$. At a critical
+$U$, its Hessian on relative product tangents is
+\[
+ \operatorname{Hess}F_p\big|_{\mathcal L_k}
+ \left[\sum_a I^{\otimes(a-1)}\otimes A_a\otimes
+ I^{\otimes(k-a)}\right]
+ =q^{k-1}\sum_a \operatorname{Hess}F_p(U)[A_a].
+\]
+If $U$ is nonflat, choose the interaction-only negative direction $X$
+above and let $W(t)=U^{\otimes k}e^{tX}$. For the local nearest-point
+projection $P$ onto the product manifold,
+\[
+ F_p(W(t))=q^k-c t^2+o(t^2)\quad(c>0),\qquad
+ q^k\le F_p(P(W(t)))=q^k+O(t^4).
+\]
+Thus nearest-product projection loses the entire quadratic improvement.
+\end{proposition}
+\begin{proof}
+Entrywise energy is exactly multiplicative:
+$F_p(\bigotimes_a V_a)=\prod_a F_p(V_a)$.
+Nearby factors have energy at least $q$, proving restricted minimality.
+Twice differentiating the product shows the stated Hessian: all cross
+terms vanish by criticality. The local product map is an immersion,
+since its factor tangent summands are pairwise orthogonal (each $A_a$
+has trace zero); it is locally an embedded manifold. Its Euclidean
+nearest-point projection is smooth near the base point, and its
+differential is orthogonal projection onto the tangent space.
+The preceding proposition gives
+$P(W(t))=U^{\otimes k}+O(t^2)$. Restricted criticality and a bounded
+second derivative give the $O(t^4)$ energy estimate, while restricted
+minimality gives its sign. Taylor's theorem in the full orthogonal
+group gives the negative quadratic coefficient for $W$.
+\end{proof}
+
+For full product-image scope, the tensor map from the compact product
+of orthogonal groups is a continuous group homomorphism and is open
+onto its image. The inverse Cayley map gives a continuous local factor
+lift at the seed. Consequently every coordinate neighborhood maps to a
+neighborhood in the full set of independent orthogonal tensor products.
+The formal proof transfers both restricted local minimality and the
+constructed nearest projection through this neighborhood statement.
+For sufficiently nearby ambient inputs, the projection is the unique
+nearest point among all independent orthogonal tensor products: points
+outside the local neighborhood are farther away by the triangle
+inequality. Its energy change is nonnegative and $O(t^4)$, whereas the
+actual activating exponential curve has the stated negative quadratic
+Taylor coefficient. No smooth projection or image-coverage certificate
+is assumed in the formal proof.
+
+This is a precise limitation on one natural extraction procedure, not
+a theorem excluding every nonlinear dimension-reduction argument.
+The partial traces here are traces of the \emph{relative tangent
+generator} $X$; no assertion about reduced physical states is needed.
+
+\begin{proposition}[An exactly stationary partial-trace extraction]\label{claim:TS-020}
+ Let $k\ge2$ and $X=Y\otimes Z^{\otimes(k-1)}$, where $Y$ is real skew-symmetric,
+$Z$ is real symmetric, and the eigenvalues of $Z$ occur in opposite
+pairs, allowing zeros. Set
+\[
+ A_a(t)=n^{-(k-1)}\operatorname{Tr}_{\widehat a}(e^{tX}),
+ \qquad a=1,\ldots,k,
+\]
+where the trace retains factor $a$. For all sufficiently small real
+$t$, every $A_a(t)$ is symmetric positive definite. Consequently the
+orthogonal polar factor of every $A_a(t)$ is exactly $I_n$.
+Thus extracting $U\operatorname{polar}(A_a(t))$ from a lifted curve
+returns the original $U$ in every factor, exactly rather than only
+to first order.
+\end{proposition}
+\begin{proof}
+Use the convergent power series for the exponential. In the partial
+trace retaining factor $1$, the coefficient of $t^m/m!$ is
+$Y^m(\operatorname{tr}Z^m)^{k-1}$; for odd $m$ this vanishes by the
+paired spectrum of $Z$. All even powers of $Y$ are symmetric.
+For a retained factor $a>1$, the coefficient is
+$Z^m\operatorname{tr}(Y^m)(\operatorname{tr}Z^m)^{k-2}$.
+Odd powers of a real skew-symmetric matrix have trace zero, and
+all powers of $Z$ are symmetric. Thus all $A_a(t)$ are symmetric.
+Since $A_a(0)=I_n$, continuity makes them positive definite near zero.
+The orthogonal polar factor of a positive definite matrix is $I_n$.
+\end{proof}
+
+The formal proof in \path{TensorStability/PartialTracePolar.lean}
+uses the convergent exponential series, continuity into Euclidean
+operator space, and positivity of partial traces of positive definite
+matrices. It proves the conclusion for every regrouping that retains
+one factor. The polar factor is the actual expression
+$A(A^{\mathsf T}A)^{-1/2}$, with its positive-definite square-root
+factor and orthogonal reconstruction also verified.
+
+This obstruction occurs for a genuinely decreasing curve, not just an
+arbitrary interaction. Take $p=4$, $U=2J_5/5-I_5$, and let $Y$ be the
+oriented triangle on indices $0,1,2$, with nonzero entries
+$Y_{01}=Y_{12}=Y_{20}=1$ and their skew counterparts. Let $Z$ be the
+symmetric alternating four-cycle with
+$Z_{01}=1,Z_{12}=-1,Z_{23}=1,Z_{30}=-1$ and their symmetric counterparts.
+Then $Z$ has paired spectrum: conjugation by
+$D=\operatorname{diag}(1,-1,1,-1,1)$ takes $Z$ to $-Z$.
+The exact tangent Hessian at $U\otimes U$ in direction $Y\otimes Z$
+is $-192/625$. Hence this full energy strictly decreases for sufficiently
+small nonzero $t$, whereas the partial-trace polar extraction returns
+$U$ exactly. To check the base minimum directly,
+$M=\frac7{25}I_5-\frac6{125}J_5$ and every $u_{ij}^2\ge4/25$.
+Thus $T(A)\ge(4/25)\|A\|_F^2$ and
+$S(A)\le(7/25)\|A\|_F^2$, giving
+$4(3T(A)-S(A))\ge(4/5)\|A\|_F^2$ for every skew $A$.
+This proves that $U$ is a strict local minimum.
+
+\subsection{An exact example where flatness does not descend}
+Even an exactly flat tensor-square dimension need not permit a flat
+matrix in the original dimension. There is no Hadamard matrix of order
+$6$: normalizing one row to $+1$, orthogonality forces every other row
+to have three positive entries; two such rows cannot have zero inner
+product, since their positive-support intersection would have size
+$6/4$, which is not an integer.
+
+For completeness, an entirely explicit Hadamard matrix of order
+$36=6^2$ can be built as follows. Let indices of $C$ be
+$\{\infty\}\cup\mathbb F_{17}$, set its diagonal to zero,
+$C_{\infty a}=C_{a\infty}=1$, and
+$C_{ab}=\chi(a-b)$ for distinct finite indices, where $\chi$ is the
+quadratic character modulo $17$. Then $C$ is symmetric and
+$C^2=17I_{18}$. These are finite identities, also checked directly in
+the accompanying exact verifier. Consequently
+\[
+ H=\begin{pmatrix}C+I&C-I\\ C-I&-C-I\end{pmatrix}
+ \quad\text{satisfies}\quad HH^{\mathsf T}=36I_{36}.
+\]
+Indeed its diagonal Gram blocks are
+$(C+I)^2+(C-I)^2=36I$, and its off-diagonal blocks vanish by
+commutation. Thus a dimension-independent rule taking a flat
+$n^2$-dimensional orthogonal matrix to a flat $n$-dimensional one is
+impossible. The example uses a forbidden base order and does not
+settle what can be extracted at orders divisible by four.
+
+
+\section{A condition-number exactness threshold}
+\begin{proposition}[How accurate an approximation would suffice]\label{claim:TS-021}
+For any non-Hadamard sign matrix $A$ of even order $n>2$,
+\[
+ \operatorname{cond}_2(A)\ \ge\sqrt{\frac{n+2}{n-2}},
+\]
+where singular matrices have infinite condition number.
+\end{proposition}
+\begin{proof}
+A nonzero off-diagonal Gram entry has magnitude at
+least two. Its $2\times2$ principal submatrix has eigenvalues
+$n\pm|g|$, so interlacing gives the bound for nonsingular $A$.
+The singular case is immediate.
+The formal proof uses the same two-dimensional information directly:
+the sum and difference of the corresponding coordinate vectors have
+squared norm two and transformed squared norms $2(n\pm|g|)$.
+The operator norm and inverse-operator norm inequalities give the
+claimed ratio. The extended condition number is independently identified
+with their product for invertible maps and with infinity when the
+matrix determinant is zero.
+\end{proof}
+
+For the intended even orders, the separation is $1+2/n+O(n^{-2})$.
+Thus a sign construction with condition number $1+o(1/n)$ would force
+eventual exact Hadamard existence. A bound merely tending to one does
+not. An eventual result would still need a rigorous finite treatment
+below its threshold to prove the full conjecture.
+
+
+
+\section{Quantitative consequences of the existing Hadamard gap input}
+The following section is a refinement of our earlier independently formalized
+Hadamard-existence project, not a new theorem about tensor-stable extrema.
+Its input, proved in the earlier manuscript~\cite{Baseline}, is: for large natural $n$ there is a gap
+certificate $d$ with
+\begin{equation}\label{eq:baseline}
+ d\le g_D(n):=\exp(D\Phi(n)),\quad
+ \forall y\in\mathbb N_0,\ y\le n:
+ \exists h\in\mathcal H,\quad y<h\le y+d,
+ \qquad \Phi(n)=\frac{\log n}{\log\log n}.
+\end{equation}
+Here $\mathcal H$ denotes Hadamard orders. The earlier manuscript is
+bundled with this repository. Its Apache-2.0 proof sources are included
+explicitly in \path{HadamardMultibase/}; their exact source hashes and
+license provenance are recorded in
+\path{submission/baseline-source-provenance.json} and
+\path{BASELINE-LICENSE.txt}. The endpoint
+\path{HadamardMultibase/CompleteResults.lean} proves
+\eqref{eq:baseline} without a sparse-representation or Diophantine
+hypothesis. This source port makes the repository independent of the
+previous workspace directory. The quantitative flatness and conditioning
+arguments below retain the full gap scale; their formal coverage is
+recorded separately in Appendix~\ref{sec:lean-alignment}.
+\section{Keeping the quantitative scale in flatness and conditioning}
+Let $u(n)=\min_{Q\in O(n)}\max_{i,j}|Q_{ij}|$ and let $\kappa(n)$ be the
+smallest spectral condition number among sign matrices of order $n$,
+with infinity assigned to singular matrices.
+
+\begin{lemma}[Subpolynomial envelope]\label{claim:TS-022}\label{lem:small}
+For fixed $D>0$ and $\varepsilon>0$, $g_D(n)<n^\varepsilon$ eventually.
+\end{lemma}
+\begin{proof}
+The logarithm of $g_D(n)/n^\varepsilon$ is
+$\log n\,(D/\log\log n-\varepsilon)$, which tends to $-\infty$.
+\end{proof}
+
+\begin{theorem}[Quantitative flatness]\label{claim:TS-023}\label{thm:flat}
+There exist $D>0$ and $N$ such that every $n\ge N$ admits an orthogonal
+matrix $Q$ with
+\begin{equation}\label{eq:flat}
+0<\sqrt n-g_D(n),\qquad
+|Q_{ij}|\le\frac1{\sqrt n-g_D(n)}\quad\text{for all }i,j.
+\end{equation}
+In particular,
+\[
+u(n)\le\frac1{\sqrt n}\left(1+
+O\!\left(n^{-1/2}\exp(D\ph(n))\right)\right).
+\]
+\end{theorem}
+\begin{proof}
+Choose $d$ from \eqref{eq:baseline} and apply its gap assertion at $y=n$.
+There is a Hadamard order $m>n$ with $k=m-n\le d\le g_D(n)$.
+By Lemma~\ref{lem:small}, eventually $g_D(n)<\sqrt n\le\sqrt m$.
+The submatrix-repair bound of Alexeev--Jasper--Mixon
+\cite[Lemmas 3 and 4]{AJM} constructs an orthogonal matrix of order $n$
+whose entries are at most $1/(\sqrt m-k)$ in absolute value.
+Since $\sqrt m-k\ge\sqrt n-g_D(n)>0$, \eqref{eq:flat} follows.
+The final expansion uses $(1-z)^{-1}=1+O(z)$ with
+$z=g_D(n)/\sqrt n\to0$.
+\end{proof}
+
+\begin{theorem}[A quantitative endpoint correction]\label{claim:TS-024}\label{thm:kappa}
+There exist $E>0$ and $N$ such that, for all $n\ge N$,
+\begin{equation}\label{eq:kappa}
+\kappa(n)\le1+n^{-1/4}\exp(E\ph(n)).
+\end{equation}
+Equivalently the excess has upper bound
+$n^{-1/4+O(1/\log\log n)}$. This retains more information than the
+family of bounds $1+n^{-1/4+\delta}$ with fixed $\delta>0$.
+\end{theorem}
+\begin{proof}
+Put $g=g_D(n)$ and $v=(\sqrt n-g)^{-1}$. For large $n$, $g\ge1$ and
+$g\le\sqrt n/2$, hence $v\le2/\sqrt n$.
+Using the flat matrix from Theorem~\ref{thm:flat}, independent sign
+rounding has mean $v^{-1}Q$. The quantitative concentration and
+singular-value perturbation argument of~\cite[proof of Theorem 1]{AJM}
+gives a sample with error at most
+\[
+e(n,v)=\sqrt{2(n-v^{-2})\log(2n)}+\tfrac23\log(2n).
+\]
+The variance parameter is nonnegative since $v\ge1/\sqrt n$, and
+\[
+n-v^{-2}=2\sqrt n\,g-g^2\le2\sqrt n\,g.
+\]
+Consequently
+\[
+v e(n,v)=O\!\left(n^{-1/4}\sqrt{g\log n}
+                 +n^{-1/2}\log n\right).
+\]
+It tends to zero by Lemma~\ref{lem:small}. For a rounded matrix $A$,
+Weyl's inequalities therefore yield
+\[
+\operatorname{cond}(A)\le\frac{1+v e(n,v)}{1-v e(n,v)}
+\le1+4v e(n,v)
+\]
+once $v e(n,v)\le1/2$. Since
+$\sqrt g=\exp((D/2)\ph(n))$ and
+$\log\log n=o(\ph(n))$, logarithmic factors and fixed constants can be
+absorbed into $\exp(E\ph(n))$ for any sufficiently large fixed $E$.
+This proves \eqref{eq:kappa}.
+\end{proof}
+
+\paragraph{A finite bound available in the Lean development.}
+The project's moment-concentration proof also supplies a fully explicit
+finite substitute for the Bernstein error above:
+\[
+e_{\rm mom}(n,v)=4(2k_n+1)\sqrt{\max\{1,n-v^{-2}\}},\qquad
+k_n=\max\{1,\lceil\log_4(2n)\rceil\}.
+\]
+Given a gap certificate of size $d\le g<\sqrt n$, the condition
+$4v e_{\rm mom}(n,v)\le1$ implies the existence of a sign matrix with
+condition number at most $1+4v e_{\rm mom}(n,v)$. This finite statement
+is formalized here using the included finite rounding estimate.
+The eventual small-error condition and the full asymptotic endpoint
+are also proved, in exact $\kappa(n)$ notation.
+Theorem~\ref{thm:flat}, including its relative correction, is formalized
+in this project. The
+moment bound loses an extra logarithmic factor relative to the displayed
+Bernstein bound, which is still absorbed by the same asymptotic scale.
+
+\section{A maximal-determinant consequence}
+Let $D(n)$ be the largest absolute determinant of a sign matrix of order
+$n$, and $R(n)=D(n)/n^{n/2}$.
+
+\begin{theorem}[Quantitative determinant deficit]\label{claim:TS-025}\label{thm:det}
+There exists $E>0$ such that eventually
+\[
+\exp\bigl(-\exp(E\ph(n))\bigr)\le R(n)\le1.
+\]
+Thus the logarithmic deficit from Hadamard's determinant bound is at most
+$\exp(O(\ph(n)))=n^{o(1)}$.
+\end{theorem}
+\begin{proof}
+We use an elementary minor-deletion argument. If $A$ is a sign matrix
+of order $r$, its Laplace expansion along the first row implies
+\[
+ |\det A|\le\sum_{j=0}^{r-1}|\det A_{0j}|.
+\]
+At least one sign minor therefore has absolute determinant at least
+$|\det A|/r$. Starting from a Hadamard matrix of order $m=n+k$ and
+deleting one row and one column $k$ times produces a sign matrix $B$
+of order $n$ with
+\[
+ |\det B|\ge m^{m/2-k},\qquad
+ R(n)\ge \frac{m^{m/2-k}}{n^{n/2}}\ge m^{-k/2}.
+\]
+Choose $m>n$ from \eqref{eq:baseline}, so $k\le g_D(n)$.
+Eventually $2g_D(n)<\sqrt n$, hence $m\le2n$ and
+$\log m\le2(\log n+1)$. The estimate
+$\log n+1\le g_1(n)$ holds eventually because
+$(\log\log n)^2=o(\log n)$. Consequently
+\[
+ \frac{k}{2}\log m\le g_D(n)(\log n+1)
+ \le g_D(n)g_1(n)=g_{D+1}(n).
+\]
+This proves the lower bound with $E=D+1$. Hadamard's determinant
+inequality gives $R(n)\le1$. The maximum is attained because the
+sign matrices of fixed order form a finite nonempty set. Positivity
+of the lower bound permits taking logarithms; Lemma~\ref{lem:small}
+then gives the subpolynomial logarithmic deficit.
+\end{proof}
+
+For comparison, the classical Cauchy--Binet argument gives a stronger
+finite minor estimate with the same asymptotic consequence. If $m=n+k$ is a nearby larger Hadamard order, select any $n$
+rows. Cauchy--Binet implies that the squared determinants of their
+$n\times n$ minors sum to $m^n$. Some minor therefore has determinant
+at least $m^{n/2}/\sqrt{\binom{m}{n}}$. In particular
+\[
+R(n)\ge\frac{(m/n)^{n/2}}{\sqrt{\binom{m}{k}}}
+\ge m^{-k/2}.
+\]
+With $k\le g_D(n)$, the extra factor $\log m$ in the logarithmic
+deficit is absorbed by $\exp(E\ph(n))$. This gives the same stated
+scale. Neither this elementary minor estimate nor the published
+determinant theorem is claimed to be a new ingredient.
+
+
+
+\appendix
+\section{Lean formalization and supporting lemmas}\label{sec:lean-alignment}
+The supporting results below make the algebraic dependencies explicit.
+Their applications use the separately proved differential and geometric
+identifications in the main development.
+\begin{proposition}[Signed trace selection]\label{claim:TS-026}\label{ts:lean-selection}
+For finite $i$, let $T_i\ge0$, $\sum_iS_i>0$, $c\ge0$, and
+$\sum_iT_i\le c\sum_iS_i$. Then some $S_i>0$ satisfies $T_i\le cS_i$.
+\end{proposition}
+\begin{proof}
+Otherwise $T_i>cS_i$ on positive denominators and $T_i\ge cS_i$ elsewhere.
+There is a positive denominator, so summing contradicts the hypothesis.
+\end{proof}
+\begin{proposition}[Algebraic trace rigidity]\label{claim:TS-027}\label{ts:lean-ratio}
+Let $p>2$, $n>0$, and $\rho\le1$. If every positive integer $k$ satisfies
+$1+(p-2)/n^k\le(p-1)\rho^k$, then $\rho=1$.
+The same conclusion follows from
+$2+(p-2)/n^k\le p\rho^k$ for every positive $k$.
+\end{proposition}
+\begin{proof}
+If $\rho<1$, geometric powers make the right side smaller than one or two,
+respectively. The left side is strictly larger. The power cannot be zero,
+since $p>2$. This contradiction proves equality.
+\end{proof}
+\begin{proposition}[Entrywise variance foundations]\label{claim:TS-028}\label{ts:lean-variance}
+For $a\ge0$, $(|x|-a)^2a^2\le(x^2-a^2)^2$.
+For any finite real family,
+$\sum_i(x_i-a)^2=\sum_ix_i^2-2a\sum_ix_i+|I|a^2$.
+\end{proposition}
+\begin{proof}
+Factor $x^2-a^2=(|x|-a)(|x|+a)$ and use $(|x|+a)^2\ge a^2$.
+The second identity is expansion and finite distributivity.
+\end{proof}
+The JSON alignment file assigns persistent identifiers and exact Lean
+declarations to all principal paper claims. Mechanical reports identify
+the checked source snapshots; external registry acceptance is separate.
+
+\begin{proposition}[Finite covariance foundations]\label{claim:TS-029}\label{ts:lean-covariance}
+For finite real families $x_i,y_i$,
+$\sum_{i,j}(x_i-x_j)(y_i-y_j)=2(|I|\sum_ix_iy_i-\sum_ix_i\sum_iy_i)$.
+If every pair product is nonnegative and one is positive, then
+$\sum_ix_i\sum_iy_i<|I|\sum_ix_iy_i$.
+\end{proposition}
+\begin{proof}Expand the double sum. Its sign is strict by one positive summand.\end{proof}
+\begin{proposition}[Product-array energy]\label{claim:TS-030}\label{ts:lean-product}
+For finite real arrays $a_i,b_j$ and real $p$,
+$\sum_{i,j}|a_ib_j|^p=(\sum_i|a_i|^p)(\sum_j|b_j|^p)$.
+\end{proposition}
+\begin{proof}Use multiplicativity of real powers of nonnegative reals and finite distributivity.\end{proof}
+\begin{proposition}[Exact reflection arithmetic]\label{claim:TS-031}\label{ts:lean-witness}
+The real reflection $A=2J_5/5-I_5$ satisfies $AA^T=I$ and
+$A^TA^{\circ3}=7I/25-6J/125$. For the explicit skew triangle $Y$ and
+symmetric alternating cycle $Z$ of the activation proof,
+$T(Y)=24/25$, $S(Y)=42/25$, $T(Z)=32/25$, $S(Z)=56/25$.
+Consequently $4(3T(Y)T(Z)-S(Y)S(Z))=-192/625$.
+Also $(13/10)^2<2<(13/10)^3$.
+\end{proposition}
+\begin{proof}Finite real matrix arithmetic and exact rational calculation.\end{proof}
+The later development also proves the identification with the actual
+tensor Hessian and the corresponding strict-minimum, strict-descent and
+canonical extraction statements.
+
+\begin{proposition}[Quartic flatness and its exact equality case]\label{claim:TS-032}\label{ts:lean-quartic}
+Let $u_i$ be a finite real family and assume $\sum_i u_i^2=|I|a$.
+Then $\sum_i(u_i^2-a)^2=\sum_iu_i^4-|I|a^2\ge0$, with equality
+if and only if $u_i^2=a$ for every entry. In particular, for a unit row
+and $a=1/|I|$, the quartic lower bound is attained exactly at a flat row.
+\end{proposition}
+\begin{proof}Expand the variance; a finite sum of nonnegative squares
+vanishes exactly when every square vanishes.\end{proof}
+
+\section{Archived real subquadratic formulation}
+The following statements and their factored-direction proof retain the exact real
+subquadratic claims from the earlier exponent note. They are alternative
+formulations of the scope of Claims~\ref{claim:TS-001} and~\ref{claim:TS-002},
+not additional discoveries. Their independent Lean proofs are included
+in the real subquadratic trace, moment, zero-entry and curvature libraries.
+
+Put $F_p(U)=\sum_{ij}|u_{ij}|^p$ on $O(n)$, $n\ge2$. Flat means
+$|u_{ij}|=n^{-1/2}$ everywhere.
+\begin{theorem}[Real subquadratic tensor characterization]\label{archive-subquadratic-main}\label{claim:TS-033}
+Fix $1<p<2$. The following conditions on $U\in O(n)$ are equivalent:
+(i) every positive self-tensor power of $U$ is a local maximum of $F_p$;
+(ii) $U$ is flat.
+More precisely, every nonflat critical point with no zero entries has
+a positive tangent-Hessian direction at some finite self-tensor power.
+\end{theorem}
+
+\begin{lemma}[Zero entries exclude local maxima]\label{archive-subquadratic-zeros}\label{claim:TS-034}
+For $1<p<2$, every local maximum of $F_p$ on $O(n)$ has no zero entry.
+\end{lemma}
+\begin{proof}
+Suppose $u_{ij}=0$. Some $u_{kj}\ne0$ since column $j$ is a unit vector.
+Rotate rows $i,k$ by angle $t$, obtaining $U(t)$. At entries initially
+nonzero, the contribution to $F_p(U(t))-F_p(U)$ is its linear term plus
+$O(t^2)$. At an initially zero entry the contribution is
+$|t|^p|U'(0)_{ab}|^p+o(|t|^p)$. There are finitely many entries.
+Since $F_p$ is $C^1$ for $p>1$, a local maximum is critical and the
+total linear term is zero. Thus the difference is
+$c|t|^p+O(t^2)+o(|t|^p)$, where $c\ge |u_{kj}|^p>0$.
+Since $p<2$, it is positive for sufficiently small nonzero $t$.
+\end{proof}
+
+Assume henceforth all entries are nonzero and $U$ is critical. Define
+\[
+ W=(|u_{ij}|^{p-2}u_{ij}),\quad M=U^TW=M^T,\quad
+ q=\tr M=F_p(U)>0,\quad r=\sum_{ij}|u_{ij}|^{p-2}.
+\]
+For real $V$, put
+\[
+ T(V)=\sum_{ij}|u_{ij}|^{p-2}(UV)_{ij}^2,\qquad
+ S(V)=\tr(MV^TV).
+\]
+Now $T(V)>0$ for every nonzero $V$, since all weights are positive and
+$U$ invertible. For skew $V$, direct differentiation gives
+\begin{equation}\label{archive-subquadratic-hess}
+ F_p''(Ue^{tV})|_0=p((p-1)T(V)-S(V)).
+\end{equation}
+All tensor powers remain critical, and $M_k=M^{\otimes k}$. For a
+skew $Y$ and symmetric $Z$, the skew matrix
+$X=Y\otimes Z^{\otimes(k-1)}$ satisfies
+\begin{equation}\label{archive-subquadratic-factor}
+ T_k(X)=T(Y)T(Z)^{k-1},\qquad S_k(X)=S(Y)S(Z)^{k-1}.
+\end{equation}
+These identities follow by expanding the entry sums and traces; they
+do not presume that $M$ is positive semidefinite.
+
+\begin{proof}[Proof of Theorem~\ref{archive-subquadratic-main}]
+First deal with the spectrum of $M$. If $M$ has a negative eigenvalue
+$\lambda$, it also has a positive eigenvalue $\mu$, because $\tr M=q>0$.
+For corresponding unit eigenvectors $v,w$, the orthogonal vectors
+$v\otimes w,w\otimes v$ are both eigenvectors of $M^{\otimes2}$ with
+eigenvalue $\lambda\mu<0$. A nonzero skew rotation supported on their
+span therefore has $S_2(X)<0$, hence strictly positive Hessian by
+\eqref{archive-subquadratic-hess}. If instead $M\succeq0$ is singular, choose a unit kernel
+vector $v$ and $Z=vv^T$. Then $S(Z)=0<T(Z)$. For any nonzero skew
+$Y$, \eqref{archive-subquadratic-factor} gives $S_2(Y\otimes Z)=0<T_2(Y\otimes Z)$,
+again a positive Hessian. Both cases destabilize at $k=2$.
+
+It remains that $M\succ0$, so $S(V)>0$ for every nonzero $V$.
+For Frobenius-orthonormal symmetric and skew bases $\mathcal B_+$,
+$\mathcal B_-$, direct sums over $E_{ii}$ and
+$(E_{ij}\pm E_{ji})/\sqrt2$ give
+\[
+ \sum_{\mathcal B_+}T=(r+q)/2,\quad
+ \sum_{\mathcal B_+}S=(n+1)q/2,
+ \qquad
+ \sum_{\mathcal B_-}T=(r-q)/2,\quad
+ \sum_{\mathcal B_-}S=(n-1)q/2.
+\]
+For completeness, the pointwise squared sums are
+$\sum_{\mathcal B_\pm}(UV)_{ij}^2=(1\pm u_{ij}^2)/2$;
+the corresponding sums of $V^TV$ are $(n\pm1)I/2$.
+Let $x_i$ list the $n^2$ positive squared entries and
+$a=(p-2)/2<0$. Since $U$ is nonflat,
+\[
+ n^2q-nr=\sum_{i<j}(x_i-x_j)(x_i^a-x_j^a)<0,
+\]
+so $r>nq$. Weighted averaging using the strictly positive denominators
+therefore selects elementary basis elements $Y,Z$ with
+\[
+ \alpha:=T(Y)/S(Y)\ge\frac{r-q}{(n-1)q}>1,\qquad
+ \beta:=T(Z)/S(Z)\ge b:=\frac{r+q}{(n+1)q}>1.
+\]
+The Hessian in the factored direction is
+\[
+ pS(Y)S(Z)^{k-1}\big((p-1)\alpha\beta^{k-1}-1\big).
+\]
+It is positive, for example, at
+\[
+ k=2+\left\lceil\frac{\log(1/(p-1))}{\log b}\right\rceil.
+\]
+This proves the more precise assertion. Lemma~\ref{archive-subquadratic-zeros} and
+criticality of local maxima give (i)$\Rightarrow$(ii). Conversely,
+concavity of $x^{p/2}$ and $\sum u_{ij}^2=n$ imply
+$F_p(U)\le n^{2-p/2}$, with equality precisely at flat matrices.
+Tensor powers of a flat matrix remain flat, hence are global maxima.
+\end{proof}
+
+
+
+\section{Kernel-checked strict moments and elementary tangent traces}
+The exact ratio-selection conclusion in Claim~\ref{claim:TS-009} is also
+kernel-checked, including signed individual denominators.
+The scalar trace-rigidity library now covers the subquadratic range:
+for $1<p<2$, $\rho\ge1$, and $n>0$, either of the assumptions
+\[
+ (p-1)\rho^k\le1+(p-2)n^{-k}\quad\text{for every }k\ge1,
+ \qquad\text{or}\qquad
+ p\rho^k\le2+(p-2)n^{-k}\quad\text{for every }k\ge1
+\]
+forces $\rho=1$. If $\rho>1$, its powers eventually exceed every fixed
+bound, whereas the respective right sides are strictly less than one
+and two. These scalar statements are combined with the separately
+formalized manifold trace inequalities to prove the subquadratic
+characterizations.
+
+The strict moment step in Claim~\ref{claim:TS-008} is now formalized for
+arbitrary real exponents $p>2$, including zero entries. The theorem assumes
+only that every row has squared norm one; orthogonality is unnecessary.
+Differentiation and general orthonormal-basis trace invariance are
+proved separately and then combined with this moment lemma.
+
+\begin{theorem}[Strict real-power matrix moment bridges]\label{claim:TS-035}
+Let $U$ be a real square matrix of positive order $n$, with every row of
+squared norm one, and suppose its squared entries are not all $1/n$.
+For every real $p>2$, writing $q=\sum_{ij}|u_{ij}|^p$ and
+$r=\sum_{ij}|u_{ij}|^{p-2}$, one has $q\le r<nq$.
+For every real $p<2$, if all entries are nonzero, one instead has $nq<r$.
+More generally, for finitely many positive nonconstant $x_i$, and any
+$a\ne0$, the sign of
+\[
+ |I|\sum_i x_i^{a+1}-(\sum_i x_i)(\sum_i x_i^a)
+\]
+is the sign of $a$. The positive-$a$ assertion also allows zero entries.
+\end{theorem}
+\begin{proof}
+The ordered-pair covariance identity in the formal library gives twice
+this difference as $\sum_{ij}(x_i-x_j)(x_i^a-x_j^a)$.
+Strict monotonicity (respectively antitonicity) of real powers makes every
+nonzero pair contribution strictly positive (respectively negative).
+Take $x_{ij}=u_{ij}^2$, with total mass $n$ and $n^2$ entries, and
+$a=(p-2)/2$. Nonflatness forces some unequal pair. Row normalization also
+gives $x_{ij}\le1$, which proves $q\le r$ for $p>2$.
+All these steps, including the extraction of an unequal pair from
+nonflatness, are formalized in \texttt{PowerMoments.lean}.
+\end{proof}
+
+\begin{theorem}[Elementary symmetric and skew matrix tangent traces]\label{claim:TS-036}
+Put $K_{ab}=E_{ab}-E_{ba}$ and $L_{ab}=E_{ab}+E_{ba}$, allowing $a=b$.
+For every real square matrix $U$ and coordinate $(i,j)$,
+\[
+ \sum_{a,b}(UK_{ab})_{ij}^2
+   =2\bigl(\sum_a u_{ia}^2-u_{ij}^2\bigr),\qquad
+ \sum_{a,b}(UL_{ab})_{ij}^2
+   =2\bigl(\sum_a u_{ia}^2+u_{ij}^2\bigr).
+\]
+For every real square matrix $M$,
+\[
+ \sum_{a,b}\tr(MK_{ab}^{\mathsf T}K_{ab})=2(n-1)\tr M,
+ \qquad
+ \sum_{a,b}\tr(ML_{ab}^{\mathsf T}L_{ab})=2(n+1)\tr M.
+\]
+If $U$ has unit rows and $w_{ij}$ are arbitrary real weights, then
+\[
+ \sum_{ij}w_{ij}\sum_{ab}(UK_{ab})_{ij}^2
+ =2\bigl(\sum_{ij}w_{ij}-\sum_{ij}w_{ij}u_{ij}^2\bigr),
+\]
+with the analogous plus sign for $L_{ab}$. No positivity or symmetry
+hypothesis on $M$ or $w$ is needed.
+\end{theorem}
+\begin{proof}
+Expand the matrix products using single-entry matrices and sum the
+Kronecker deltas. Individually the skew contractions equal
+$M_{aa}+M_{bb}-2\mathbf1_{a=b}M_{aa}$, and the symmetric contractions
+have the plus sign. Summation proves the trace formulas. Multiply the
+coordinate identities by $w_{ij}$ and use row normalization for the
+weighted identities. The exact matrix products and all finite sums are
+kernel-checked in \texttt{TangentTrace.lean}.
+These ordered generators give the numerical trace sums underlying
+Claim~\ref{claim:TS-007}.
+\end{proof}
+The full arbitrary-basis claim is formalized separately in
+\texttt{FrobeniusTrace.lean}. Symmetric and skew matrices are represented
+as subspaces of the genuine Euclidean space on ordered coordinate pairs.
+For $\varepsilon=\pm1$, the orthogonal parity projection is
+$X\mapsto(X+\varepsilon X^{\mathsf T})/2$. Parseval's identity for any
+orthonormal basis gives the coordinate covariance, hence both the weighted
+and contraction trace sums. The formal statement uses the exact weights
+$|u_{ij}|^{p-2}$ and the actual matrix $M=U^{\mathsf T}W$; its trace is
+proved equal to $q$. This algebraic result does not assume or supply the
+separate manifold-differentiation claims.
+
+\begin{thebibliography}{9}
+\bibitem{Baseline} J. Mark,
+\emph{Sparse Multi-Base Representations and Asymptotic Existence of
+Hadamard Matrices}, research manuscript, 4 November 2026.
+Bundled source and PDF: \path{artifacts/baseline/}.
+
+\bibitem{Paley} R. E. A. C. Paley, On orthogonal matrices,
+Journal of Mathematics and Physics \textbf{12} (1933), 311--320.
+\href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+
+\bibitem{BN} T. Banica and I. Nechita, Almost Hadamard matrices:
+the case of arbitrary exponents, Discrete Applied Mathematics 161
+(2013), 2367--2379. \url{https://arxiv.org/abs/1211.2669}.
+\bibitem{BNZ} T. Banica, I. Nechita and K. \.{Z}yczkowski,
+Almost Hadamard matrices: general theory and examples,
+Open Systems and Information Dynamics 19 (2012).
+\url{https://arxiv.org/abs/1202.2025}.
+\bibitem{Complex} T. Banica and I. Nechita,
+Almost Hadamard matrices with complex entries (2017).
+\url{https://arxiv.org/abs/1702.02220}.
+\bibitem{AJM} B. Alexeev, J. Jasper, and D. G. Mixon,
+\emph{Asymptotically optimal approximate Hadamard matrices},
+arXiv:2511.14653v2, 2026. \url{https://arxiv.org/abs/2511.14653v2}.
+\bibitem{BOS} R. P. Brent, J.-A. H. Osborn, and W. D. Smith,
+\emph{Lower bounds on maximal determinants of $\{\pm1\}$ matrices via
+the probabilistic method}, arXiv:1211.3248v3, 2013.
+\url{https://arxiv.org/abs/1211.3248v3}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+FORMALIZATION AND VERIFICATION STATUS
+
+Principal paper claim records proved: 36/36.
+Configured theorem targets: 317; definition targets: 61.
+Proof build: passed. Axiom audit: passed.
+Local Comparator: passed (unsandboxed exported-proof diagnostic).
+Exact declarations and source snapshots are recorded in comparator.json,
+verified_targets.json, paper/ALIGNMENT.json and submission/proof-hashes.json.
+Local exported-proof comparison is not sandboxed registry verification.
+No principal proof obligations remain.
+Registry verification and independent human expert review are not inferred.

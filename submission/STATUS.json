@@ -1,0 +1,22 @@
+{
+  "project": "tensor-stability",
+  "paperPages": 22,
+  "comparedTheorems": 317,
+  "comparedDefinitions": 61,
+  "paperClaimRecords": 36,
+  "provedClaimRecords": 36,
+  "unfinishedClaimRecords": 0,
+  "unsubmittedPrincipalClaims": [],
+  "proofBuild": "passed",
+  "axiomAudit": "passed",
+  "auditedDeclarations": 378,
+  "localComparator": "passed dual-kernel checks, using fresh acceptance or revalidated byte-identical exported-proof receipts as recorded per group",
+  "paperSnapshotCurrent": true,
+  "submissionReady": true,
+  "readinessMode": "local preparation of declared verified scope",
+  "formalizationDevelopment": "paused",
+  "principalCoverageComplete": true,
+  "registryVerified": false,
+  "registrationPerformed": false,
+  "publicImmutableCommitRequired": true
+}

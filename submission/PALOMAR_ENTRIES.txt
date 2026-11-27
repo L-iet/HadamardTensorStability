@@ -1,0 +1,7 @@
+PALOMAR COMPARISON ENTRY POINTS
+One public immutable commit and one configuration identify each entry.
+This list describes scope, not registry acceptance.
+
+comparator.json
+  317 proof targets; 61 concrete-definition targets.
+  Principal records wholly covered here: TS-001, TS-002, TS-003, TS-004, TS-005, TS-006, TS-007, TS-008, TS-009, TS-010, TS-011, TS-012, TS-013, TS-014, TS-015, TS-016, TS-017, TS-018, TS-019, TS-020, TS-021, TS-022, TS-023, TS-024, TS-025, TS-026, TS-027, TS-028, TS-029, TS-030, TS-031, TS-032, TS-033, TS-034, TS-035, TS-036.
