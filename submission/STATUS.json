@@ -18,5 +18,6 @@
   "principalCoverageComplete": true,
   "registryVerified": false,
   "registrationPerformed": false,
-  "publicImmutableCommitRequired": true
+  "publicImmutableCommitRequired": true,
+  "palomarMetadataReviewRevision": "submission/palomar-metadata-review-update.json"
 }

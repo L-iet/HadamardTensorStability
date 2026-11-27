@@ -20,5 +20,6 @@
   "sourceScope": "submission/SCOPE.json",
   "preparationReport": "submission/submission-preparation.json",
   "registrationPerformed": false,
-  "formalizationDevelopment": "paused"
+  "formalizationDevelopment": "paused",
+  "palomarMetadataReviewRevision": "submission/palomar-metadata-review-update.json"
 }

@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "Tensor stability and flat orthogonal optimization",
-    "description": "We characterize normalized real and complex Hadamard matrices through the local extremum behavior of every tensor power of entrywise power energies. We construct almost flat real orthogonal matrices in every sufficiently large dimension with a quantitative rate, and give infinite families of strict local minima that do not attain the global minimum of quartic energy. See README.md for the main theorem statements, RESULTS.md for further results, paper/main.pdf for proofs and citations, and TECHNICAL.md for formalization coverage and build details.",
+    "description": "We characterize normalized real and complex Hadamard matrices through the local extremum behavior of every tensor power of entrywise power energies. We construct almost flat real orthogonal matrices in every sufficiently large dimension with a quantitative rate, and give infinite families of strict local minima that do not attain the global minimum of quartic energy. We also obtain quantitative existence bounds for sign matrices with condition numbers approaching one, and a subpolynomial bound on the logarithmic deficit from Hadamard's maximal-determinant bound. See README.md for the main theorem statements, RESULTS.md for further results, paper/main.pdf for proofs and citations, and TECHNICAL.md for formalization coverage and build details.",
     "authors": [
       "Joshua Mark"
     ],
@@ -23,14 +23,14 @@
   },
   "sources": [
     {
-      "title": "Tensor stability and flat orthogonal optimization research drafts",
+      "title": "Tensor stability, finite-power flatness and geometric obstructions for entrywise matrix energies",
       "authors": [
         "Joshua Mark"
       ],
-      "type": "other",
+      "type": "paper",
       "location": "paper/main.tex",
       "relationship": "formalizes",
-      "note": "Consolidates prior local research notes; novelty unestablished. See provenance inventory."
+      "note": "The manuscript formalized by this project. The title-page author footnote records AI assistance with mathematical derivation, proof development, computation and exposition; see https://github.com/L-iet/HadamardTensorStability/blob/cae4ba24e5fd392fe6ecbf10675cdb66423c661b/paper/main.tex#L12."
     },
     {
       "title": "Almost Hadamard matrices: the case of arbitrary exponents",
@@ -43,8 +43,8 @@
       "title": "Asymptotically optimal approximate Hadamard matrices",
       "type": "paper",
       "location": "https://arxiv.org/abs/2511.14653",
-      "relationship": "background",
-      "note": "Mathematical reference only; no source code imported. Exact substantive dependencies and classical inputs are described in the paper."
+      "relationship": "adapts",
+      "note": "Substantive mathematical source for the submatrix-repair and probabilistic sign-rounding/singular-value perturbation arguments used in the quantitative flatness and conditioning consequences; see the paper sections Keeping the quantitative scale in flatness and conditioning and A quantitative endpoint correction. Mathematical arguments are adapted; no external source code is imported."
     },
     {
       "title": "On Orthogonal Matrices",
@@ -57,23 +57,36 @@
       "note": "Classical mathematical provenance for the Paley-type order20 witness. The project generates its own integer sign table and verifies every Gram entry using decide +kernel. No paper text or external source code imported."
     },
     {
-      "title": "Hadamard multibase existence baseline: author-owned Lean formalization",
+      "title": "Sparse Multi-Base Representations and Asymptotic Existence of Hadamard Matrices",
       "authors": [
         "Joshua Mark"
       ],
-      "type": "other",
-      "location": "submission/baseline-source-provenance.json",
-      "relationship": "background",
-      "note": "Explicit standalone Apache-2.0 source port from the prior project. All116 copied modules are identified by canonical SHA256; no dependency on sibling paths or compiled artifacts."
+      "type": "paper",
+      "id": "https://github.com/L-iet/HadamardTensorStability/blob/cae4ba24e5fd392fe6ecbf10675cdb66423c661b/artifacts/baseline/hadamard_multibase_final.pdf",
+      "location": "artifacts/baseline/hadamard_multibase_final.tex, section Gaps between Hadamard orders, theorem Uniform quantitative Hadamard gaps (thm:gaps).",
+      "relationship": "adapts",
+      "note": "Substantive mathematical input, not merely background: its proved uniform quantitative Hadamard-gap theorem supplies the gap certificate used for the selected almost-flat orthogonal, quantitative sign-matrix conditioning, and maximal-determinant results. The quantitative consequences adapt this input. The earlier Lean formalization is identified separately in related_formalizations, and the standalone Apache-2.0 source port is recorded in submission/baseline-source-provenance.json."
     }
   ],
   "automation": {
     "methods": [
       {
         "method": "agent",
-        "tool_setup": "Codex: proof development, consolidation and checks; no expert review claimed."
+        "framework": "Codex",
+        "tool_setup": "AI-assisted mathematical exploration and derivation, proof development, and consolidation of the arguments and examples presented in the paper."
+      },
+      {
+        "method": "agent",
+        "framework": "Codex",
+        "tool_setup": "AI-assisted computation and Lean formalization, including exact finite calculations and build, axiom-audit, and proof-checking workflows."
+      },
+      {
+        "method": "agent",
+        "framework": "Codex",
+        "tool_setup": "AI-assisted mathematical exposition and manuscript preparation."
       }
-    ]
+    ],
+    "notes": "These phases explicitly record the material AI-assistance roles credited in the pinned paper contribution account: the title-page author footnote in paper/main.tex, line 12, and paper/main.pdf, title page. Stable source pointer: https://github.com/L-iet/HadamardTensorStability/blob/cae4ba24e5fd392fe6ecbf10675cdb66423c661b/paper/main.tex#L12. Authorship and responsible maintenance are recorded separately in project.authors and project.responsible_maintainers."
   },
   "review": {
     "status": "unchecked",
@@ -84,5 +97,12 @@
     "Palomar registry acceptance and independent human expert review are not claimed.",
     "Excluded principal claims: none. See submission/SCOPE.json and the paper formalization-status section. Private unfinished or unsubmitted developments are not included."
   ],
-  "acknowledgements": "Joshua Mark ORCID: https://orcid.org/0009-0003-5905-2382. Lean/mathlib contributors and cited authors retain their credits. AI work is disclosed in automation.methods."
+  "acknowledgements": "Joshua Mark ORCID: https://orcid.org/0009-0003-5905-2382. Lean/mathlib contributors and cited authors retain their credits. AI work is disclosed in automation.methods.",
+  "related_formalizations": [
+    {
+      "id": "https://github.com/L-iet/HadamardBound/tree/971eea9a79de3e3977f03c9c4dabea01532e83c8",
+      "relationship": "adapts",
+      "note": "Earlier Hadamard multibase Lean formalization by Joshua Mark. This repository includes 116 Apache-2.0 proof modules as a standalone source port in HadamardMultibase/. All 116 canonical-LF source digests match this pinned prior commit. Exact files and digests are in submission/baseline-source-provenance.json, with the retained license in BASELINE-LICENSE.txt. The port provides the proved gap input; the current project does not depend on sibling directories or prior compiled artifacts."
+    }
+  ]
 }

@@ -1895,7 +1895,7 @@
     "Challenge.lean": "52aaf59c8973415317f4ecbf54a27735f0b49e52c66e5aa9174ee7d4e75237a1",
     "comparator.json": "98fbcf0ff716778dbcde4d9f6651df0b5142983e0a138e154599b039e6574243",
     "DEPENDENCIES.txt": "1e9c2d86bdf7690535ee880b4a36d8ce66ffb92c061417a9cb2a7069f166e023",
-    "formalization.yaml": "b4cb22d1c0f8cee116e2ee0096de1f99614a9a31700e82bd1187b875308ba9bb",
+    "formalization.yaml": "6dbcfab042deb573a080f1805c249e648ba889f5a823278746da6ac5f9dd7731",
     "HadamardMultibase/ApproximateHadamard.lean": "2e594e839b890664316188c9f9baadfd2aa7f3c051f9d575de90380e71fafcf8",
     "HadamardMultibase/ApproximationFromSeparation.lean": "c5c308800923f7083c3e48d8048cc920e1483f7cf6907d53b4557bfcec1e8618",
     "HadamardMultibase/Arithmetic.lean": "4a5f0fcacd3a2f7e177475072f830a97658ceb7c97fc175caddfaed771d437c5",
@@ -2117,5 +2117,6 @@
   },
   "nonProofMaintenance": "submission/nonproof-maintenance.json",
   "inventoryUpdatedAtUTC": "2026-11-27T03:23:16.260151+00:00",
-  "metadataDescriptionMaintenance": "submission/metadata-description-maintenance.json"
+  "metadataDescriptionMaintenance": "submission/metadata-description-maintenance.json",
+  "palomarMetadataReviewRevision": "submission/palomar-metadata-review-update.json"
 }

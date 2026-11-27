@@ -1,0 +1,29 @@
+{
+  "updatedAtUTC": "2026-11-27T05:08:17.036310+00:00",
+  "previousPublishedCommit": "cae4ba24e5fd392fe6ecbf10675cdb66423c661b",
+  "changedFile": "formalization.yaml",
+  "changedFields": [
+    "project.description",
+    "sources",
+    "related_formalizations",
+    "automation"
+  ],
+  "purpose": "Address Palomar editorial requests about material AI roles, substantive mathematical and formalization provenance, and the quantitative sign-matrix result family.",
+  "previousMetadataSHA256": "b4cb22d1c0f8cee116e2ee0096de1f99614a9a31700e82bd1187b875308ba9bb",
+  "newMetadataSHA256": "6dbcfab042deb573a080f1805c249e648ba889f5a823278746da6ac5f9dd7731",
+  "previousComparisonReportSHA256": "020a15d8a3c5d336c3a544b27a88e7c6b9f15010527aadae8d4e1a9cc0fcb179",
+  "proofExportsSHA256": {
+    "challenge": "844409b32b7d71036f94e52cb65b09b0b6569ba6e8fcc8b3490ce49f291d7a86",
+    "solution": "c35cd7f96b8e803d8f45d5bcbf119e011ec6f81a7c783a5c06b702a280fa8130"
+  },
+  "allLeanSourcesTargetsAndBuildInputsUnchanged": true,
+  "paperAndPDFUnchanged": true,
+  "localLeanBuildRerun": false,
+  "localComparatorRerun": false,
+  "localKernelChecksRerun": false,
+  "evidencePolicy": "Retain original actual build, axiom-audit and proof-check timestamps and accepted proof bytes. Only the metadata inventory binding changes; this is not a new mechanical-verification claim.",
+  "priorFormalizationCommit": "971eea9a79de3e3977f03c9c4dabea01532e83c8",
+  "canonicalPortFilesMatched": 116,
+  "metadataSchemaRevision": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e",
+  "metadataSchemaValidation": "passed"
+}
